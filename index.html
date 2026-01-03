@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CelebrityPacks - Exclusive Image Collections</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* === RESET & CUSTOM PROPERTIES === */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --gradient-main: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            --gradient-hover: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(168, 85, 247, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 20%, rgba(236, 72, 153, 0.1), transparent),
+                radial-gradient(ellipse 50% 30% at 50% 80%, rgba(59, 130, 246, 0.1), transparent);
+            z-index: -1;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* === HEADER === */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 1rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 48px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-full);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: none;
+        }
+
+        .cart-badge.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* === HERO === */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* === TABS === */
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding: 0 2rem 3rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            /* Hide scrollbar for cleaner look */
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar for Chrome/Safari */
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-main);
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .tab-count {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+        }
+
+        /* === GRID === */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* === CARDS === */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 2px;
+            background: linear-gradient(135deg, transparent, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(168, 85, 247, 0.25);
+        }
+
+        .card:hover::before {
+            background: var(--gradient-main);
+            opacity: 1;
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            padding-top: 110%;
+            overflow: hidden;
+        }
+
+        .card-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.9) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .preview-btn {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .card:hover .preview-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .preview-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-hot {
+            left: 12px;
+            right: auto;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+        }
+
+        .badge-new {
+            left: 12px;
+            right: auto;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .add-btn {
+            padding: 12px 20px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: var(--gradient-main);
+            border-color: transparent;
+        }
+
+        /* === MODAL === */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            max-width: 380px;
+            width: 100%;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.4), 0 0 10px rgba(236, 72, 153, 0.4);
+            animation: modalPulse 3s infinite alternate;
+        }
+
+        @keyframes modalPulse {
+            0% {
+                box-shadow: 0 0 30px rgba(168, 85, 247, 0.4), 0 0 10px rgba(236, 72, 153, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.5), 0 0 20px rgba(168, 85, 247, 0.5);
+            }
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-footer button {
+            flex: 1;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-glass);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-glass);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 1.25rem;
+        }
+
+        /* === CART POPUP (MODAL STYLE) === */
+        .cart-drawer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 100%;
+            max-width: 450px;
+            max-height: 85vh;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            z-index: 201;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            visibility: hidden;
+            opacity: 0;
+            padding: 0;
+            /* Content padding handled by children */
+        }
+
+        .cart-drawer.active {
+            transform: translate(-50%, -50%) scale(1);
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .cart-drawer-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-drawer-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cart-drawer-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 1rem;
+            background: var(--bg-glass);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-purple);
+            font-weight: 600;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .cart-item-remove:hover {
+            color: #ef4444;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .cart-drawer-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* === NEWSLETTER === */
+        .newsletter {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+            border-top: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .newsletter h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 16px 24px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-full);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .newsletter-form button {
+            padding: 16px 32px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 4rem 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* === TOAST === */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-main);
+            color: white;
+            padding: 16px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            z-index: 300;
+            transition: bottom 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* === CHECKOUT MODAL === */
+        .checkout-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .checkout-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .checkout-modal {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            max-width: 450px;
+            width: 100%;
+            padding: 2rem;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .checkout-overlay.active .checkout-modal {
+            transform: scale(1);
+        }
+
+        .checkout-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .checkout-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            padding: 14px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-purple);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* === CUSTOM DROPDOWN STYLES === */
+        .custom-select-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .custom-select-trigger {
+            padding: 14px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: border-color 0.2s;
+        }
+
+        .custom-select-trigger:hover,
+        .custom-select-trigger.active {
+            border-color: var(--accent-purple);
+        }
+
+        .custom-select-options {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            margin-bottom: 4px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 400;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+
+            /* Custom Scrollbar */
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-purple) var(--bg-dark);
+        }
+
+        .custom-select-options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-select-options::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        .custom-select-options::-webkit-scrollbar-thumb {
+            background-color: var(--accent-purple);
+            border-radius: 6px;
+        }
+
+        .custom-select-options.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .custom-option {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .custom-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .custom-option img {
+            width: 24px;
+            height: auto;
+            border-radius: 2px;
+        }
+
+        .custom-option.selected {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .arrow {
+            transition: transform 0.3s;
+        }
+
+        .custom-select-trigger.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .checkout-summary {
+            background: var(--bg-glass);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .checkout-summary-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+        }
+
+        .checkout-buttons button {
+            flex: 1;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-cancel {
+            background: transparent;
+            border: 1px solid var(--border-glass);
+            color: white;
+        }
+
+        .checkout-cancel:hover {
+            background: var(--bg-glass);
+        }
+
+        .checkout-submit {
+            background: var(--gradient-main);
+            border: none;
+            color: white;
+        }
+
+        .checkout-submit:hover {
+            box-shadow: var(--shadow-glow);
+        }
+
+        .checkout-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* === SKELETON LOADING === */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-glass) 25%, rgba(255, 255, 255, 0.1) 50%, var(--bg-glass) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* === ANIMATIONS === */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .header-inner {
+                justify-content: center;
+            }
+
+            .search-box {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem 2rem;
+            }
+
+            .modal,
+            .checkout-modal,
+            .cart-drawer {
+                width: 90%;
+                margin: 0 auto;
+            }
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        .stats {
+            gap: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+        }
+
+        .tabs-container {
+            gap: 8px;
+            padding: 0 1rem 2rem;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .cart-drawer {
+            width: 100%;
+        }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">✨ CelebrityPacks</div>
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" id="search-input" placeholder="Search celebrities...">
+            </div>
+            <button class="cart-btn" id="cart-btn">
+                🛒 Cart
+                <span class="cart-badge" id="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Exclusive Celebrity Collections</h1>
+        <p>Premium curated image packs of your favorite stars. High-quality, instant digital download.</p>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">71+</div>
+                <div class="stat-label">Celebrity Packs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">5,000+</div>
+                <div class="stat-label">HD Photos</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">Instant</div>
+                <div class="stat-label">Digital Access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabs-container">
+        <button class="tab-btn" data-category="all">📚 All</button>
+        <button class="tab-btn active" data-category="trending">🔥 Trending</button>
+        <button class="tab-btn" data-category="actress">🎬 Actresses</button>
+        <button class="tab-btn" data-category="singer">🎤 Singers</button>
+        <button class="tab-btn" data-category="streamer">💻 Streamers</button>
+        <button class="tab-btn" data-category="influencer">💎 Influencers</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="container">
+        <div class="grid" id="product-grid"></div>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h3>Join 10,000+ Collectors</h3>
+        <p>Subscribe for exclusive drops and special discounts</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thanks for subscribing! 🎉');">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#">Trending</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+                <a href="#">All Packs</a>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <a href="#">Actresses</a>
+                <a href="#">Singers</a>
+                <a href="#">Streamers</a>
+                <a href="#">Models</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">FAQ</a>
+                <a href="#">Contact</a>
+                <a href="#">Refund Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="#">Twitter</a>
+                <a href="#">Discord</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="payment-icons">💳 💵 🪙</div>
+            <p>© 2026 CelebrityPacks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <img class="modal-image" id="modal-image" src="" alt="">
+            <div class="modal-body">
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-desc" id="modal-desc"></p>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal()">Close</button>
+                    <button class="btn-primary" id="modal-add-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <span class="cart-drawer-title">Your Cart</span>
+            <button class="cart-drawer-close" onclick="toggleCartDrawer()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">Your cart is empty</div>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="checkout-overlay" id="checkout-overlay">
+        <div class="checkout-modal">
+            <h2 class="checkout-title">Complete Your Order</h2>
+            <p class="checkout-subtitle">Enter your details to receive your packs</p>
+
+            <div class="checkout-summary" id="checkout-summary"></div>
+
+            <form class="checkout-form" id="checkout-form">
+                <div class="form-group">
+                    <label class="form-label">📧 Email Address *</label>
+                    <input type="email" class="form-input" id="checkout-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">💬 Telegram Username *</label>
+                    <input type="text" class="form-input" id="checkout-telegram" placeholder="@username or your name"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">🌍 Country *</label>
+                    <input type="hidden" id="checkout-country" required>
+
+                    <div class="custom-select-container">
+                        <div class="custom-select-trigger" id="country-trigger">
+                            <span>Select your country</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="custom-select-options" id="country-options">
+                            <div class="custom-option" data-value="US"><img src="https://flagcdn.com/w40/us.png"
+                                    alt="US"> United States</div>
+                            <div class="custom-option" data-value="GB"><img src="https://flagcdn.com/w40/gb.png"
+                                    alt="UK"> United Kingdom</div>
+                            <div class="custom-option" data-value="CA"><img src="https://flagcdn.com/w40/ca.png"
+                                    alt="CA"> Canada</div>
+                            <div class="custom-option" data-value="AU"><img src="https://flagcdn.com/w40/au.png"
+                                    alt="AU"> Australia</div>
+                            <div class="custom-option" data-value="DE"><img src="https://flagcdn.com/w40/de.png"
+                                    alt="DE"> Germany</div>
+                            <div class="custom-option" data-value="FR"><img src="https://flagcdn.com/w40/fr.png"
+                                    alt="FR"> France</div>
+                            <div class="custom-option" data-value="ES"><img src="https://flagcdn.com/w40/es.png"
+                                    alt="ES"> Spain</div>
+                            <div class="custom-option" data-value="IT"><img src="https://flagcdn.com/w40/it.png"
+                                    alt="IT"> Italy</div>
+                            <div class="custom-option" data-value="NL"><img src="https://flagcdn.com/w40/nl.png"
+                                    alt="NL"> Netherlands</div>
+                            <div class="custom-option" data-value="BR"><img src="https://flagcdn.com/w40/br.png"
+                                    alt="BR"> Brazil</div>
+                            <div class="custom-option" data-value="MX"><img src="https://flagcdn.com/w40/mx.png"
+                                    alt="MX"> Mexico</div>
+                            <div class="custom-option" data-value="IN"><img src="https://flagcdn.com/w40/in.png"
+                                    alt="IN"> India</div>
+                            <div class="custom-option" data-value="JP"><img src="https://flagcdn.com/w40/jp.png"
+                                    alt="JP"> Japan</div>
+                            <div class="custom-option" data-value="KR"><img src="https://flagcdn.com/w40/kr.png"
+                                    alt="KR"> South Korea</div>
+                            <div class="custom-option" data-value="OTHER"><img src="https://flagcdn.com/w40/un.png"
+                                    alt="Other"> Other</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-buttons">
+                    <button type="button" class="checkout-cancel" onclick="closeCheckout()">Cancel</button>
+                    <button type="submit" class="checkout-submit" id="checkout-submit-btn">Complete Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✅ Added to cart!</div>
+
+    <script>
+        // === DATA ===
+        const products = [
+            // Twitch Streamers
+            { id: 1, name: "Pokimane", price: 45.99, count: 85, tag: "Exclusive Collection", category: "streamer", popularity: 96, hot: true },
+            { id: 2, name: "Valkyrae", price: 49.99, count: 75, tag: "Best Seller", category: "streamer", popularity: 95 },
+            { id: 3, name: "Emiru", price: 69.99, count: 65, tag: "New Arrival", category: "streamer", popularity: 89 },
+            { id: 4, name: "QTCinderella", price: 69.99, count: 60, tag: "Featured", category: "streamer", popularity: 88 },
+            { id: 5, name: "LilyPichu", price: 59.99, count: 55, tag: "Fan Favorite", category: "streamer", popularity: 85 },
+            { id: 6, name: "Gibi ASMR", price: 69.99, count: 70, tag: "Relaxing Pack", category: "streamer", popularity: 82 },
+            { id: 7, name: "Ssniperwolf", price: 39.99, count: 90, tag: "Trending", category: "streamer", popularity: 94 },
+            { id: 8, name: "Fuslie", price: 59.99, count: 50, tag: "Classic", category: "streamer", popularity: 80 },
+            { id: 9, name: "Extra Emily", price: 59.99, count: 45, tag: "New Arrival", category: "streamer", popularity: 78 },
+            { id: 10, name: "Maya Higa", price: 69.99, count: 50, tag: "Featured", category: "streamer", popularity: 79 },
+
+            // Actresses
+            { id: 11, name: "Sydney Sweeney", price: 59.99, count: 120, tag: "Premium Collection", category: "actress", popularity: 99, hot: true },
+            { id: 12, name: "Zendaya", price: 69.99, count: 95, tag: "Iconic", category: "actress", popularity: 98 },
+            { id: 13, name: "Jenna Ortega", price: 45.99, count: 85, tag: "Best Seller", category: "actress", popularity: 97 },
+            { id: 14, name: "Margot Robbie", price: 59.99, count: 90, tag: "Classic Beauty", category: "actress", popularity: 96 },
+            { id: 15, name: "Anya Taylor-Joy", price: 59.99, count: 75, tag: "Featured", category: "actress", popularity: 93 },
+            { id: 16, name: "Millie Bobby Brown", price: 49.99, count: 80, tag: "Fan Favorite", category: "actress", popularity: 94 },
+            { id: 17, name: "Madelyn Cline", price: 49.99, count: 70, tag: "Trending", category: "actress", popularity: 91 },
+            { id: 18, name: "Florence Pugh", price: 64.99, count: 75, tag: "Featured", category: "actress", popularity: 90 },
+            { id: 19, name: "Emma Stone", price: 45.99, count: 85, tag: "Oscar Winner", category: "actress", popularity: 92 },
+            { id: 20, name: "Hailee Steinfeld", price: 59.99, count: 70, tag: "Popular", category: "actress", popularity: 89 },
+
+            // Influencers
+            { id: 21, name: "Kylie Jenner", price: 49.99, count: 150, tag: "Ultimate Collection", category: "influencer", popularity: 98, hot: true },
+            { id: 22, name: "Addison Rae", price: 59.99, count: 95, tag: "Viral Star", category: "influencer", popularity: 95 },
+            { id: 23, name: "Bella Poarch", price: 49.99, count: 85, tag: "Trending", category: "influencer", popularity: 93 },
+            { id: 24, name: "HAWK-TUAH (Haliey Welch)", price: 69.99, count: 60, tag: "Viral Sensation", category: "influencer", popularity: 97, isNew: true },
+            { id: 25, name: "Charli D'Amelio", price: 49.99, count: 100, tag: "TikTok Star", category: "influencer", popularity: 94 },
+            { id: 26, name: "Caitlin Clark", price: 45.99, count: 50, tag: "Rising Star", category: "influencer", popularity: 91, isNew: true },
+            { id: 27, name: "Paige Spiranac", price: 49.99, count: 75, tag: "Sports Icon", category: "influencer", popularity: 88 },
+            { id: 28, name: "Rhea Ripley", price: 49.99, count: 80, tag: "WWE Superstar", category: "influencer", popularity: 92 },
+
+            // Musicians
+            { id: 29, name: "Dua Lipa", price: 45.99, count: 95, tag: "Pop Icon", category: "singer", popularity: 97 },
+            { id: 30, name: "Billie Eilish", price: 45.99, count: 90, tag: "Alternative", category: "singer", popularity: 96 },
+            { id: 31, name: "Taylor Swift", price: 59.99, count: 200, tag: "The Eras Collection", category: "singer", popularity: 100, hot: true },
+            { id: 32, name: "Olivia Rodrigo", price: 45.99, count: 75, tag: "Chart Topper", category: "singer", popularity: 95 },
+            { id: 33, name: "Ariana Grande", price: 45.99, count: 100, tag: "Pop Princess", category: "singer", popularity: 96 },
+            { id: 34, name: "Sabrina Carpenter", price: 59.99, count: 70, tag: "Espresso", category: "singer", popularity: 98, isNew: true },
+            { id: 35, name: "Selena Gomez", price: 45.99, count: 90, tag: "Fan Favorite", category: "singer", popularity: 95 },
+            { id: 36, name: "Dafne Keen", price: 45.99, count: 65, tag: "Rising Star", category: "actress", popularity: 91 },
+            { id: 37, name: "Sadie Sink", price: 49.99, count: 70, tag: "Stranger Things", category: "actress", popularity: 90 },
+            { id: 38, name: "Brooke Monk", price: 45.99, count: 100, tag: "Trending", category: "influencer", popularity: 92 },
+            // Removed duplicate Madelyn Cline
+            { id: 40, name: "Emma Myers", price: 45.99, count: 70, tag: "Fixed Rate", category: "actress", popularity: 86 },
+            { id: 41, name: "Cinnabrit", price: 49.99, count: 90, tag: "Exclusive", category: "streamer", popularity: 85 },
+            { id: 42, name: "Margaret Qualley", price: 49.99, count: 65, tag: "New", category: "actress", popularity: 84 },
+            { id: 43, name: "Alexandra Daddario", price: 45.99, count: 85, tag: "Classic", category: "actress", popularity: 83 },
+            { id: 44, name: "Xochitl Gomez", price: 45.99, count: 60, tag: "Marvel Star", category: "actress", popularity: 82 },
+            { id: 45, name: "Gracie Abrams", price: "Soon", count: 75, tag: "Rising Star", category: "singer", popularity: 93, isNew: true },
+            { id: 46, name: "Sunday and Demitra", price: 69.99, count: 55, tag: "Viral Duo", category: "influencer", popularity: 89 },
+            // { id: 47, name: "Demitra Kalogeras", price: 49.99, count: 55, tag: "Viral Duo", category: "influencer", popularity: 88 },
+            { id: 48, name: "Chloë Grace Moretz", price: 45.99, count: 75, tag: "Fan Fave", category: "actress", popularity: 80 },
+            { id: 49, name: "Mckenna Grace", price: 59.99, count: 60, tag: "Rising Star", category: "actress", popularity: 79 },
+            { id: 50, name: "Kaitlyn Dever", price: 49.99, count: 65, tag: "New", category: "actress", popularity: 78 },
+            { id: 51, name: "Isabela Merced", price: 45.99, count: 70, tag: "Trending", category: "actress", popularity: 77 },
+            { id: 52, name: "Madison Beer", price: 69.99, count: 80, tag: "Chart Toppper", category: "singer", popularity: 76 },
+            { id: 53, name: "Victoria Justice", price: 59.99, count: 70, tag: "Classic", category: "actress", popularity: 75 },
+            { id: 54, name: "Anitta Sweet", price: 49.99, count: 65, tag: "Exclusive", category: "streamer", popularity: 74 },
+            { id: 55, name: 'Gina Lynn "Chicken Fil A Girl"', price: 69.99, count: 60, tag: "Viral", category: "influencer", popularity: 73 },
+            { id: 56, name: "Faith Ordway", price: 49.99, count: 75, tag: "Trending", category: "influencer", popularity: 72 },
+            { id: 57, name: "Shiftymine", price: 59.99, count: 65, tag: "Exclusive", category: "streamer", popularity: 71 },
+            { id: 58, name: "StormFall", price: 69.99, count: 60, tag: "New", category: "streamer", popularity: 70 },
+            { id: 59, name: "Christina Hendricks", price: 49.99, count: 70, tag: "Classic", category: "actress", popularity: 69 },
+            { id: 60, name: "Kira Kosarin", price: 45.99, count: 65, tag: "Singer/Actress", category: "actress", popularity: 68 },
+            { id: 61, name: "Blackpink", price: 45.99, count: 200, tag: "K-Pop Queens", category: "singer", popularity: 99, hot: true },
+            { id: 62, name: "Ella Purnell", price: 59.99, count: 70, tag: "Fallout Star", category: "actress", popularity: 67 },
+            { id: 63, name: "Hadelinemope", price: 45.99, count: 60, tag: "Viral", category: "influencer", popularity: 66 },
+            { id: 64, name: "Miranda Cosgrove", price: 49.99, count: 65, tag: "iCarly", category: "actress", popularity: 65 },
+            { id: 65, name: "Rachel Zegler", price: 49.99, count: 70, tag: "Snow White", category: "actress", popularity: 93 },
+            // Removed duplicate Addison Rae, Zendaya, PineappleBrat (already checked?), Rhea Ripley, QTCinderella
+            { id: 68, name: "PineappleBrat", price: 49.99, count: 80, tag: "Fitness", category: "streamer", popularity: 85 },
+            // Removed duplicate Rhea Ripley
+            // Removed duplicate QTCinderella
+            { id: 71, name: "Tate McRae", price: 49.99, count: 85, tag: "Pop Star", category: "singer", popularity: 92 },
+            { id: 72, name: "Milly Alcock", price: 59.99, count: 70, tag: "Dragon Rider", category: "actress", popularity: 91, isNew: true },
+            { id: 73, name: "Natalie Portman", price: 59.99, count: 80, tag: "Legend", category: "actress", popularity: 94 },
+            { id: 74, name: "Emilia Clarke", price: 59.99, count: 75, tag: "Mother of Dragons", category: "actress", popularity: 93 },
+            { id: 75, name: "Hayley Williams", price: 49.99, count: 65, tag: "Paramore", category: "singer", popularity: 88 },
+            { id: 76, name: "Gabi Bee", price: 59.99, count: 60, tag: "Viral", category: "influencer", popularity: 85 },
+            { id: 77, name: "Sadie Mckenna", price: 59.99, count: 55, tag: "Trending", category: "influencer", popularity: 84 },
+            { id: 78, name: "Annag", price: 59.99, count: 50, tag: "New", category: "influencer", popularity: 82 },
+            { id: 79, name: "Brec Bassinger", price: 45.99, count: 65, tag: "Stargirl", category: "actress", popularity: 81 },
+            { id: 80, name: "Lexie Learmann", price: 49.99, count: 60, tag: "Fitness", category: "influencer", popularity: 80 },
+            { id: 81, name: "Mikahlynn", price: 59.99, count: 55, tag: "TikTok", category: "influencer", popularity: 79 },
+            { id: 82, name: "Elle Fanning", price: 69.99, count: 70, tag: "The Great", category: "actress", popularity: 89 },
+            { id: 83, name: "Madelaine Petsch", price: 45.99, count: 75, tag: "Riverdale", category: "actress", popularity: 87 },
+            { id: 84, name: "Sophie Turner", price: 59.99, count: 70, tag: "Sansa", category: "actress", popularity: 90 },
+            { id: 85, name: "AriGameplays", price: 39.99, count: 80, tag: "Streamer", category: "streamer", popularity: 86 },
+            { id: 86, name: "Brittany Venti", price: 45.99, count: 50, tag: "Viral", category: "streamer", popularity: 75 },
+            { id: 87, name: "Alison Brie", price: 59.99, count: 65, tag: "Community", category: "actress", popularity: 81 },
+            { id: 88, name: "Jane Douglas", price: 45.99, count: 55, tag: "Outside Xbox", category: "influencer", popularity: 78 },
+            { id: 89, name: "Hyoon", price: 69.99, count: 60, tag: "Art Streamer", category: "streamer", popularity: 79 },
+            { id: 90, name: "Sophia Diamond", price: 69.99, count: 70, tag: "TikTok", category: "influencer", popularity: 83 },
+            { id: 91, name: "Yvonie", price: 35.99, count: 60, tag: "OTV & Friends", category: "streamer", popularity: 77 },
+            { id: 92, name: "Jordyn Jones", price: 59.99, count: 65, tag: "Dancer", category: "influencer", popularity: 76 },
+            { id: 93, name: "QuarterJade", price: 59.99, count: 60, tag: "Streamer", category: "streamer", popularity: 78 },
+        ];
+
+        const customImages = {
+            "LilyPichu": "https://i.postimg.cc/tJNMz5DT/i-can-be-ur-angle-lovely-photography-and-style-by-sytography-wowza-latex-was-a-new-experience-12f7e.jpg",
+            "Kylie Jenner": "https://i.postimg.cc/s2VTDsgG/kylie-53dfa1da59eefee2c1.jpg",
+            "Pokimane": "https://i.postimg.cc/63MztZbg/photo-2025-10-26-12-01-02.jpg",
+            "Jenna Ortega": "https://i.postimg.cc/5t3SSvJg/photo-2024-12-13-00-28-17.jpg",
+            "Millie Bobby Brown": "https://i.postimg.cc/MGWyHTBS/photo-2025-11-15-16-13-48.jpg",
+            "Billie Eilish": "https://i.postimg.cc/vHfq644m/photo-2024-11-20-14-13-06.jpg",
+            "Sydney Sweeney": "https://i.postimg.cc/rm50925X/671414648-sydney-429afa696e80e756ca8.jpg",
+            "Florence Pugh": "https://i.postimg.cc/k4gzQq0M/4re02pajnjrf16082d1164663b267.jpg",
+            "Olivia Rodrigo": "https://i.postimg.cc/k4gzQq0M/4re02pajnjrf16082d1164663b267.jpg",
+            "Charli D'Amelio": "https://i.postimg.cc/SRPcTFgQ/313192459-726813592339660-6016100102989116370-n.jpg",
+            "Sabrina Carpenter": "https://i.postimg.cc/FzFwNcbg/sabrina-carpenter-5120xs2880-17425.jpg",
+            "Taylor Swift": "https://i.postimg.cc/FHqMQ7ng/G2UIo-Jvb-MAALFPx7550a740848ac316.jpg",
+            "Dua Lipa": "https://i.postimg.cc/j2xqmZ82/Ai-Latest-Update-(64).png",
+            "Selena Gomez": "https://i.postimg.cc/Nj1V2BGh/Ai-Latest-Update-(36).png",
+            "Ariana Grande": "https://i.postimg.cc/kGYVy07h/Ai-Latest-Update-(101).png",
+            "Anya Taylor-Joy": "https://i.postimg.cc/hjjc0fhf/Ai-Latest-Update-(8).jpg",
+            "Dafne Keen": "https://i.postimg.cc/3xnqF9Gr/Ai-Latest-Update-(15).png",
+            "Sadie Sink": "https://i.postimg.cc/yYPJnS88/Sadie-Sink-R0500ssb4d60f49758158a.jpg",
+            "Madelyn Cline": "https://i.postimg.cc/zXFrgCXP/10000880941276a918es1545894.jpg",
+            "Emma Myers": "https://i.postimg.cc/hPWCqNgX/20250810-220000bhy2952ahgy1bd457b8f4.jpg",
+            "Cinnabrit": "https://i.postimg.cc/L47cgypb/33c696615837d0436.png",
+            "Margaret Qualley": "https://i.postimg.cc/SKMBrCfP/ll28f316aff1d6c525d.webp",
+            "Alexandra Daddario": "https://i.postimg.cc/8CQKT3L5/Ai-Latest-Update-1-(57).png",
+            "Xochitl Gomez": "https://i.postimg.cc/Jngpt4FF/xochitl2-377a486598238a7d3.jpg",
+            "Chloë Grace Moretz": "https://i.postimg.cc/qvPBc83v/Instagram-3789080914459351678b7025cbd01374e9c.jpg",
+            "Mckenna Grace": "https://i.postimg.cc/g0hV4qt4/10000265991c67728f99098814.jpg",
+            "Kaitlyn Dever": "https://i.postimg.cc/8CqSgDHV/10542d1681bef1fbb.jpg",
+            "Isabela Merced": "https://i.postimg.cc/bJWHRVqc/i-12-qs9a34d1023e24bae2.jpg",
+            "Madison Beer": "https://i.postimg.cc/WbhczhHL/madison-39db00e9XXb4b77f7663.jpg",
+            "Victoria Justice": "https://i.postimg.cc/gjpy5XLk/1000036380dba145fahbhd18f4175.jpg",
+            "Sweet Anita": "https://i.postimg.cc/wBSWDPXn/photo-2025-12-10-21-27-21-(2).jpg",
+            "Gina Lynn": "https://i.postimg.cc/JhJ3ChX6/IMG-7503afd418a2ab9a4380.jpg",
+            "Faith Ordway": "https://i.postimg.cc/9FrPkhrJ/anonyviewer-com-Instagram-faithordway-3742063658336958216-145947331c3edd8e448b8b7df.jpg",
+            "Shiftymine": "https://i.postimg.cc/zf0V5yQG/2C258088-1697-4D5E-8E13-53B1F3BAA27B5d3e9703c02625e5.jpg",
+            "StormFall": "https://i.postimg.cc/nhdXfsgT/G8PK2NZWIAQ50z553fa5405e599bdb7.jpg",
+            "Christina Hendricks": "https://i.postimg.cc/X7Y3S2bR/IMG-26689b1817b218313536.jpg",
+            "Kira Kosarin": "https://i.postimg.cc/Z5NM13C7/kira-2026cc6c9ab9f2b8ac.jpg",
+            "Ella Purnell": "https://i.postimg.cc/s2q9yHqM/12d0f7420e2dfb859.jpg",
+            "Bella Poarch": "https://i.postimg.cc/ydwHmK5Z/bellapoarch-photo-DR-Pnc-FEm-L9-20251207-133745-59115634119ed9b27862bb2bd.jpg",
+            "Miranda Cosgrove": "https://i.postimg.cc/YqMPJj1S/miranda4-960ee20a50766165c.jpg",
+            "Valkyrae": "https://i.postimg.cc/t4RrcbXS/IMG-20251209-141946-727a94s6d6f579c4dce4.jpg",
+            "Margot Robbie": "https://i.postimg.cc/yN2CBxxg/IMG-870198fd8f9471d05b18.jpg",
+            "Rachel Zegler": "https://i.postimg.cc/bJqHZHsV/rachel-9017932230197d245f.jpg",
+            "Addison Rae": "https://i.postimg.cc/Dzp1BW5K/addison6-1809e82debdss921ad49.jpg",
+            "Zendaya": "https://i.postimg.cc/0jbWVR7b/10000203814baqsqs95feb18b170b9.jpg",
+            "PineappleBrat": "https://i.postimg.cc/BZz44JYm/ssss.jpg",
+            "Rhea Ripley": "https://i.postimg.cc/VNNzz5wk/474860089-17903962065071234-584409450834203881-n9d5124e7ea87941d.jpg",
+            "QTCinderella": "https://i.postimg.cc/SNtrgvKD/QT-20ef89741d9495e64.jpg",
+            "Tate McRae": "https://i.postimg.cc/YSxLsv3M/tate-12753c0ad62420689c.jpg",
+            "Milly Alcock": "https://i.postimg.cc/NjsKrstr/Gzot-Gwoa-IAAx0MX93220qsd4f9bff1f39.jpg",
+            "Natalie Portman": "https://i.postimg.cc/hPD8dpqH/Nat-12.jpg",
+            "Emilia Clarke": "https://i.postimg.cc/mrTykfpP/013ecc0f5cca8fc8c24.jpg",
+            "Hayley Williams": "https://i.postimg.cc/tTwrYvVk/589035592-18096054289855248-393605408536999032-ne5bc5e96c0d46cb0.jpg",
+            "Brec Bassinger": "https://i.postimg.cc/L83j6W5L/trguyj4cf6c4d6f8524b2b.jpg",
+            "Lexie Learmann": "https://i.postimg.cc/cCFVSh3M/uvvuaq6jyqfa1.jpg",
+            "Mikahlynn": "https://i.postimg.cc/SKGd3sCf/Comfy-UI-temp-khpeb-00003-343e966e558813bb.png",
+            "Elle Fanning": "https://i.postimg.cc/rF7mkwgH/Elle-Fanning-The-Beguiled-Premiere-in-Los-Angeles-04.jpg",
+            "Madelaine Petsch": "https://i.postimg.cc/3NDsCYp5/made-18-e9d06d5bf77b13b0.jpg",
+            "Sophie Turner": "https://i.postimg.cc/1X5gf7qh/70th-British-Academy-Awards-February-2017.jpg",
+            "AriGameplays": "https://i.postimg.cc/pLR2xGgb/FE58i-Jd-XIAknmk-T.jpg",
+            "Brittany Venti": "https://i.postimg.cc/ydgMHcjK/Gy-WLiw5W8AMCgm004b0c2b905d03348.jpg",
+            "Alison Brie": "https://i.postimg.cc/Xq9p1Zyv/Nylon-Magazine-Dec-2017-1282f05e97796c4306.jpg",
+            "Jane Douglas": "https://i.postimg.cc/02qfkDn3/Save-Clip-App-471456250-1294102354965488-1328202258896164287-n63fa1be4c63f8775.jpg",
+            "Hyoon": "https://i.postimg.cc/yY9bn7ps/aikuros-photo-DPo-Na1-jt47-20251010-021228-561886984d61e27c2001675a2.jpg",
+            "Sophia Diamond": "https://i.postimg.cc/MTKMTZ44/IMG-852975ec2cac16267e58.jpg",
+            "Yvonie": "https://i.postimg.cc/Z5W0XD3K/00291-2905784737a821bf54bb0e188.png",
+            "Jordyn Jones": "https://i.postimg.cc/Ssvv1RpK/10000092182153f7b7294ed6bd.jpg",
+            "QuarterJade": "https://i.postimg.cc/g2j6m2CS/imagea7f81d3c0afc86ea.jpg",
+            "Emiru": "https://i.postimg.cc/52ssc0nC/emiru-jpg-photo-DR-mv6dkk-h-20251207-165952-590705858b4ad08accb711da2.jpg",
+            "Hailee Steinfeld": "https://i.postimg.cc/3x239s1r/1GQGw-FQ5-o.jpg",
+            "Madelyn Cline": "https://i.postimg.cc/zXFrgCXP/10000880941276a918es1545894.jpg",
+            "Emma Myers": "https://i.postimg.cc/hPWCqNgX/20250810-220000bhy2952ahgy1bd457b8f4.jpg", // Removed from list
+            "Brooke Monk": "https://i.postimg.cc/XNsxhXqb/Ai-Latest-Update-(211).png",
+            "HAWK-TUAH (Haliey Welch)": "https://i.postimg.cc/44hq047c/Haliey-Welch-2025-08-08-15-05-02-6692c31406cfc231e.jpg",
+            "Faith Ordway": "https://i.postimg.cc/9FrPkhrJ/anonyviewer-com-Instagram-faithordway-3742063658336958216-145947331c3edd8e448b8b7df.jpg",
+            "Bella Poarch": "https://i.postimg.cc/ydwHmK5Z/bellapoarch-photo-DR-Pnc-FEm-L9-20251207-133745-59115634119ed9b27862bb2bd.jpg",
+            "Valkyrae": "https://i.postimg.cc/t4RrcbXS/IMG-20251209-141946-727a94s6d6f579c4dce4.jpg",
+            "Margot Robbie": "https://i.postimg.cc/yN2CBxxg/IMG-870198fd8f9471d05b18.jpg",
+            "Addison Rae": "https://i.postimg.cc/Dzp1BW5K/addison6-1809e82debdss921ad49.jpg",
+            "Zendaya": "https://i.postimg.cc/0jbWVR7b/10000203814baqsqs95feb18b170b9.jpg",
+            "Rhea Ripley": "https://i.postimg.cc/VNNzz5wk/474860089-17903962065071234-584409450834203881-n9d5124e7ea87941d.jpg",
+            "QTCinderella": "https://i.postimg.cc/SNtrgvKD/QT-20ef89741d9495e64.jpg",
+            "Emma Stone": "https://i.postimg.cc/Z5B1H3JZ/Emma-Stone-2025-Governors-Awards-in-Hollywood-9fd4faf81cbb748b0.jpg",
+            "Ssniperwolf": "https://i.postimg.cc/R0NXnGwH/sssniperwolf-59872609-2262287140697854-1346004436202586948-n.jpg",
+            "Paige Spiranac": "https://i.postimg.cc/T38RsHYq/272197803-236745528622234-6698913815373851869-n.jpg",
+            "Gracie Abrams": "https://i.postimg.cc/gkyYfHX2/IMG-810852deacc7a595ed2e.jpg",
+            "Gabi Bee": "https://i.postimg.cc/ZnHwNqKb/550983672-1000001594.jpg",
+            "Sadie Mckenna": "https://i.postimg.cc/Jnm3QWFT/10003664100060bd184ab1fe81.jpg",
+            "Gibi ASMR": "https://i.postimg.cc/xjXGygpn/118689586-1267112066965164-5369896124012460431-n69d7101592134c1a.jpg",
+            "Fuslie": "https://i.postimg.cc/4d6grpw8/474988567-1134701384999652-5490408181003832674-nfcad0a899eb545da.jpg",
+            "Maya Higa": "https://i.postimg.cc/P5wF3T6X/100005196791699dbd7f3f6646.jpg",
+            "Extra Emily": "https://i.postimg.cc/v8xqHQsZ/image6733a3110697e1ef.jpg",
+            "Hadelinemope": "https://i.postimg.cc/65yvN3Jg/MH-bwbikini01-61cd055903ca98fc4.jpg",
+        };
+
+        // === CUSTOM DROPDOWN LOGIC ===
+        const countryTrigger = document.getElementById('country-trigger');
+        const countryOptions = document.getElementById('country-options');
+        const countryInput = document.getElementById('checkout-country');
+        const countrySpan = countryTrigger.querySelector('span');
+
+        countryTrigger.addEventListener('click', () => {
+            countryOptions.classList.toggle('open');
+            countryTrigger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.custom-option').forEach(option => {
+            option.addEventListener('click', () => {
+                const value = option.dataset.value;
+                const html = option.innerHTML; // Includes image and text
+
+                // Update hidden input
+                countryInput.value = value;
+
+                // Update trigger display
+                countrySpan.innerHTML = html;
+
+                // UI feedback
+                document.querySelectorAll('.custom-option').forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+
+                // Close dropdown
+                countryOptions.classList.remove('open');
+                countryTrigger.classList.remove('active');
+            });
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!countryTrigger.contains(e.target) && !countryOptions.contains(e.target)) {
+                countryOptions.classList.remove('open');
+                countryTrigger.classList.remove('active');
+            }
+        });
+
+        // === STATE ===
+        let cart = [];
+        let currentCategory = 'trending';
+        let searchQuery = '';
+
+        // === ELEMENTS ===
+        const grid = document.getElementById('product-grid');
+        const searchInput = document.getElementById('search-input');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const toast = document.getElementById('toast');
+
+        // === FUNCTIONS ===
+        function getImageUrl(product) {
+            const baseName = product.name.replace(/ Vol\. \d+$/, '');
+            return customImages[baseName] || customImages[product.name] ||
+                `https://image.pollinations.ai/prompt/portrait%20of%20${encodeURIComponent(product.name)}%20glamorous%20photoshoot?width=400&height=400&nologo=true`;
+        }
+
+        function renderProducts(items) {
+            grid.innerHTML = '';
+            items.forEach((product, i) => {
+                const card = document.createElement('div');
+                card.className = 'card fade-up';
+                card.style.transitionDelay = `${i * 50}ms`;
+
+                let badgeHtml = '';
+                if (product.hot) badgeHtml = '<div class="badge badge-hot">🔥 HOT</div>';
+                else if (product.isNew) badgeHtml = '<div class="badge badge-new">✨ NEW</div>';
+
+                const stars = '★'.repeat(Math.min(5, Math.floor(product.popularity / 20))) + '☆'.repeat(5 - Math.min(5, Math.floor(product.popularity / 20)));
+
+                card.innerHTML = `
+                    <div class="card-image-wrapper">
+                        <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="lazy">
+                        ${badgeHtml}
+                        <div class="badge">${product.count} Photos</div>
+                        <div class="card-overlay">
+                            <button class="preview-btn" onclick="event.stopPropagation(); openModal(${product.id})">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${product.name}</h3>
+                        <div class="card-meta">
+                            <span class="stars">${stars}</span>
+                            <span>${product.tag}</span>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
+                            <button class="add-btn" ${typeof product.price === 'number' ? `onclick="event.stopPropagation(); addToCart(${product.id})"` : 'disabled style="opacity:0.6; cursor:not-allowed;"'}>${typeof product.price === 'number' ? 'Add to Cart' : 'Coming Soon'}</button>
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => openModal(product.id);
+                grid.appendChild(card);
+
+                setTimeout(() => card.classList.add('visible'), 50);
+            });
+        }
+
+        function filterProducts() {
+            let items = [...products];
+
+            if (searchQuery) {
+                items = items.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            } else if (currentCategory === 'trending') {
+                items = items.sort((a, b) => b.popularity - a.popularity).slice(0, 20);
+            } else if (currentCategory === 'all') {
+                // Show all items, sorted by popularity
+                items = items.sort((a, b) => b.popularity - a.popularity);
+            } else {
+                items = items.filter(p => p.category === currentCategory);
+            }
+
+            renderProducts(items);
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            cart.push({ ...product, cartId: Date.now() });
+            updateCart();
+            showToast(`✅ ${product.name} added to cart!`);
+            closeModal();
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCart();
+        }
+
+        function updateCart() {
+            cartBadge.textContent = cart.length;
+            cartBadge.classList.remove('pulse');
+            void cartBadge.offsetWidth;
+            cartBadge.classList.add('pulse');
+
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            cartTotalEl.textContent = `$${total.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+            } else {
+                cartItemsEl.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${getImageUrl(item)}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}</div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleCartDrawer() {
+            cartDrawer.classList.toggle('active');
+        }
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-image').src = getImageUrl(product);
+            document.getElementById('modal-title').textContent = product.name;
+            const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
+            document.getElementById('modal-desc').textContent = `${product.count} HD Photos • ${product.tag} • ${priceDisplay}`;
+
+            const addBtn = document.getElementById('modal-add-btn');
+            if (typeof product.price === 'number') {
+                addBtn.textContent = 'Add to Cart';
+                addBtn.disabled = false;
+                addBtn.style.opacity = '1';
+                addBtn.style.cursor = 'pointer';
+                addBtn.onclick = () => addToCart(id);
+            } else {
+                addBtn.textContent = 'Coming Soon';
+                addBtn.disabled = true;
+                addBtn.style.opacity = '0.6';
+                addBtn.style.cursor = 'not-allowed';
+                addBtn.onclick = null;
+            }
+            modalOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // === EVENT LISTENERS ===
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+                searchInput.value = '';
+                searchQuery = '';
+                filterProducts();
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            filterProducts();
+        });
+
+        document.getElementById('cart-btn').addEventListener('click', toggleCartDrawer);
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // === TELEGRAM CONFIG ===
+        const TELEGRAM_BOT_TOKEN = '8469465232:AAFWNRXWSpLQqNLbY0As8MnIEtZoECt2IcQ';
+        const TELEGRAM_CHAT_ID = '5545955970';
+
+        // === CHECKOUT FUNCTIONS ===
+        const checkoutOverlay = document.getElementById('checkout-overlay');
+        const checkoutForm = document.getElementById('checkout-form');
+
+        function openCheckout() {
+            if (cart.length === 0) {
+                showToast('❌ Your cart is empty!');
+                return;
+            }
+
+            // Update summary
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const summaryEl = document.getElementById('checkout-summary');
+            summaryEl.innerHTML = `
+                ${cart.map(item => `
+                    <div class="checkout-summary-row">
+                        <span>${item.name}</span>
+                        <span>${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}</span>
+                    </div>
+                `).join('')}
+                <div class="checkout-summary-row">
+                    <span>Total (${cart.length} items)</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
+            `;
+
+            toggleCartDrawer();
+            checkoutOverlay.classList.add('active');
+        }
+
+        function closeCheckout() {
+            checkoutOverlay.classList.remove('active');
+        }
+
+        async function sendToTelegram(message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'HTML'
+                    })
+                });
+                return response.ok;
+            } catch (error) {
+                console.error('Telegram error:', error);
+                return false;
+            }
+        }
+
+        checkoutForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('checkout-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+
+            const email = document.getElementById('checkout-email').value;
+            const telegram = document.getElementById('checkout-telegram').value;
+            const country = document.getElementById('checkout-country').value;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            const itemsList = cart.map(item => `  • ${item.name} - $${item.price.toFixed(2)}`).join('\n');
+
+            const message = `🛒 <b>NEW ORDER!</b>\n\n` +
+                `👤 <b>Customer Info:</b>\n` +
+                `📧 Email: ${email}\n` +
+                `💬 Telegram: ${telegram}\n` +
+                `🌍 Country: ${country}\n\n` +
+                `📦 <b>Items Ordered:</b>\n${itemsList}\n\n` +
+                `💰 <b>Total: $${total.toFixed(2)}</b>\n\n` +
+                `⏰ ${new Date().toLocaleString()}`;
+
+            const success = await sendToTelegram(message);
+
+            if (success) {
+                closeCheckout();
+                cart = [];
+                updateCart();
+                checkoutForm.reset();
+                showToast('✅ Order placed successfully! Check your Telegram/Email.');
+            } else {
+                showToast('❌ Error placing order. Please try again.');
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Complete Order';
+        });
+
+        checkoutOverlay.addEventListener('click', (e) => {
+            if (e.target === checkoutOverlay) closeCheckout();
+        });
+
+        // === INIT ===
+        filterProducts();
+    </script>
+</body>
+
+</html>
