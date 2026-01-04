@@ -22,8 +22,9 @@ export async function onRequestPost(context) {
     const telegram = sanitize(params.telegram || "Unknown");
 
     // Get secrets from Environment Variables
-    const botToken = context.env.TELEGRAM_BOT_TOKEN;
-    const chatId = context.env.TELEGRAM_CHAT_ID;
+    // WORKAROUND: Handle potential trailing space in env var name (common copy-paste error)
+    const botToken = context.env.TELEGRAM_BOT_TOKEN || context.env["TELEGRAM_BOT_TOKEN "];
+    const chatId = context.env.TELEGRAM_CHAT_ID || context.env["TELEGRAM_CHAT_ID "];
 
     if (!botToken || !chatId) {
       return new Response("Server Error: Missing tokens", { status: 500 });
