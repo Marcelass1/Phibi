@@ -26,7 +26,7 @@ exports.handler = async function (event, context) {
         const total = sanitize(params.total || "0");
         const country = sanitize(params.country || "Unknown");
         const email = sanitize(params.email || "No Email");
-        const telegram = sanitize(params.telegram || "Unknown");
+        const paymentMethod = sanitize(params.paymentMethod || "Unknown");
 
         // Get secrets from Environment Variables
         const botToken = process.env.TELEGRAM_BOT_TOKEN;
@@ -36,26 +36,22 @@ exports.handler = async function (event, context) {
             return { statusCode: 500, body: "Server Error: Missing tokens" };
         }
 
-        const date = new Date().toLocaleString();
-
-        const message = `🛒 <b>NEW ORDER!</b>
-
-👤 <b>Customer Info:</b>
-📧 Email: ${email}
-💬 Telegram: ${telegram}
-🌍 Country: ${country}
-
-📦 <b>Items Ordered:</b>
+        const message = `
+📦 *NEW ORDER RECEIVED!*
+--------------------------------
+💰 *Total:* $${total}
+🌍 *Country:* ${country}
+📧 *Email:* ${email}
+💳 *Method:* ${paymentMethod}
+--------------------------------
+🛒 *Items:*
 ${products}
-
-💰 <b>Total: $${total}</b>
-
-⏰ ${date}`;
+        `;
 
         const data = JSON.stringify({
             chat_id: chatId,
             text: message,
-            parse_mode: "HTML"
+            parse_mode: "Markdown"
         });
 
         const options = {

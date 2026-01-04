@@ -1902,8 +1902,8 @@
                 country: country,
                 total: total.toFixed(2),
                 products: productsList,
-                telegram: telegram, // Send raw telegram handle
-                honey: honey
+                paymentMethod: `Telegram: ${telegram}`,
+                honey: honey // Send hidden field value
             };
 
             const success = await sendToNetlifyFunction(orderData);
