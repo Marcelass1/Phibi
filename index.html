@@ -2198,20 +2198,33 @@
 
             // === DYNAMIC TESTIMONIALS ===
             const reviews = [
-                { text: `"Got the sample instantly on Telegram. Legit service."`, user: "James T. - Verified Buyer" },
-                { text: `"Download link worked perfectly. Quality is 10/10."`, user: "Sarah K. - Verified Buyer" },
-                { text: `"Fastest delivery I've ever seen. Highly recommend."`, user: "Alex M. - Verified Buyer" },
-                { text: `"Was skeptical but the preview proved it's real."`, user: "Mike R. - Verified Buyer" }
+                { text: `"Got the {name} sample instantly on Telegram. Legit service."`, user: "James T. - Verified Buyer" },
+                { text: `"Download link for the {name} pack worked perfectly. Quality is 10/10."`, user: "Sarah K. - Verified Buyer" },
+                { text: `"Fastest delivery I've ever seen. Highly recommend checking out {name}."`, user: "Alex M. - Verified Buyer" },
+                { text: `"Was skeptical but the preview proved it's real. The {name} collection is huge."`, user: "Mike R. - Verified Buyer" },
+                { text: `"I've been looking for a good {name} archive for ages. This is the one."`, user: "David L. - Verified Buyer" },
+                { text: `"Support answered in 2 minutes. Very professional. Love the {name} content."`, user: "Chris P. - Verified Buyer" },
+                { text: `"Simple process. Telegram bot sent the links immediately. 5 stars for {name}."`, user: "Ryan B. - Verified Buyer" },
+                { text: `"Best quality {name} images I've found. Worth every penny."`, user: "Kevin H. - Verified Buyer" },
+                { text: `"Legit. Received exactly what was advertised. The {name} folder is organized well."`, user: "Tom W. - Verified Buyer" },
+                { text: `"No scams here. Verified via support first. {name} pack is fire."`, user: "Andrew S. - Verified Buyer" },
+                { text: `"Instant access. Zero issues. {name} looks amazing in 4K."`, user: "Justin M. - Verified Buyer" },
+                { text: `"Finally a real site. {name} collection is actually complete."`, user: "Brandon C. - Verified Buyer" }
             ];
 
-            // Pick a consistent review based on product ID (so it doesn't change on refresh for same product)
-            const reviewIndex = id % reviews.length;
-            const review = reviews[reviewIndex];
+            // Pick a review based on Product ID + variation to ensure different cards get different reviews
+            // (p.id * 7) makes the selection jump around more so adjacent cards don't have sequential reviews
+            const reviewIndex = (id * 7) % reviews.length;
+            const reviewTemplate = reviews[reviewIndex];
+
+            // Inject the actual celebrity name to make it unique
+            const reviewText = reviewTemplate.text.replace("{name}", product.name);
+            const reviewerName = reviewTemplate.user;
 
             // Or use Random: const review = reviews[Math.floor(Math.random() * reviews.length)];
 
-            document.getElementById('modal-review-text').textContent = review.text;
-            document.getElementById('modal-reviewer').textContent = review.user;
+            document.getElementById('modal-review-text').textContent = reviewText;
+            document.getElementById('modal-reviewer').textContent = reviewerName;
             document.getElementById('modal-review').style.display = 'block';
 
             const addBtn = document.getElementById('modal-add-btn');
