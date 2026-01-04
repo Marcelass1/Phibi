@@ -628,9 +628,14 @@
             background: var(--bg-dark);
             border: 1px solid var(--border-glass);
             border-radius: var(--radius-lg);
-            max-width: 380px;
-            width: 100%;
-            overflow: hidden;
+            max-width: 350px;
+            /* Reduced from 380px */
+            width: 90%;
+            /* Responsive width */
+            max-height: 90vh;
+            /* Cap height */
+            overflow-y: auto;
+            /* scroll if needed */
             transform: scale(0.9);
             transition: transform 0.3s;
             box-shadow: 0 0 30px rgba(168, 85, 247, 0.4), 0 0 10px rgba(236, 72, 153, 0.4);
@@ -653,7 +658,8 @@
 
         .modal-image {
             width: 100%;
-            aspect-ratio: 1;
+            height: 250px;
+            /* Fixed height for consistency */
             object-fit: cover;
         }
 
