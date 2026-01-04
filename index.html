@@ -1362,6 +1362,78 @@
             width: 100%;
         }
         }
+
+        /* REVIEWS SECTION */
+        .reviews-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            display: block;
+        }
+
+        .verified-badge {
+            font-size: 0.7rem;
+            color: #4ade80;
+            /* Green */
+        }
+
+        .stars {
+            color: #fbbf24;
+            /* Gold */
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .review-footer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
@@ -1444,6 +1516,76 @@
     <div class="container">
         <div class="grid" id="product-grid"></div>
     </div>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews-section">
+        <h2 class="section-title">Trusted by <span class="accent-text">Collectors</span></h2>
+        <div class="reviews-grid">
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">James T.</span>
+                        <span class="verified-badge">✅ Verified Purchase</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"Contacted support on Telegram for a sample. Got a preview video in 2 mins!
+                    Bought the full pack immediately. Smooth process."</p>
+                <div class="review-footer">
+                    <span class="review-date">Today at 10:23 AM</span>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Alex M.</span>
+                        <span class="verified-badge">✅ Verified Purchase</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"Fastest delivery ever. Ordered the pack, got a DM with the download link
+                    instantly. The AI quality is top tier."</p>
+                <div class="review-footer">
+                    <span class="review-date">Yesterday at 4:15 PM</span>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Sarah K.</span>
+                        <span class="verified-badge">✅ Verified Purchase</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"Real deal. Asked for a specific sample, they sent it, and I paid. No hassle,
+                    just great content. 10/10."</p>
+                <div class="review-footer">
+                    <span class="review-date">2 days ago</span>
+                </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Mike R.</span>
+                        <span class="verified-badge">✅ Verified Purchase</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"I verified the sample first on Telegram. Legit service. The full collection is
+                    definitively worth it."</p>
+                <div class="review-footer">
+                    <span class="review-date">3 days ago</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- NEWSLETTER -->
     <section class="newsletter">
