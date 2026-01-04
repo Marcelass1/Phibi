@@ -2409,6 +2409,19 @@
 
             toggleCartDrawer();
             checkoutOverlay.classList.add('active');
+
+            // Track Begin Checkout
+            if (typeof gtag === 'function') {
+                gtag('event', 'begin_checkout', {
+                    currency: 'USD',
+                    value: total,
+                    items: cart.map(item => ({
+                        item_id: item.id,
+                        item_name: item.name,
+                        price: item.price
+                    }))
+                });
+            }
         }
 
         function closeCheckout() {
@@ -2468,6 +2481,22 @@
 
             if (result.success) {
                 closeCheckout();
+
+                // Track Purchase
+                if (typeof gtag === 'function') {
+                    gtag('event', 'purchase', {
+                        transaction_id: 'T_' + Date.now(),
+                        value: orderData.total,
+                        currency: 'USD',
+                        shipping: 0,
+                        items: cart.map(item => ({
+                            item_id: item.id,
+                            item_name: item.name,
+                            price: item.price
+                        }))
+                    });
+                }
+
                 cart = [];
                 updateCart();
                 checkoutForm.reset();
