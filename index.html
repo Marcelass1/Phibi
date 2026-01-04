@@ -1933,7 +1933,7 @@
 
         async function sendToNetlifyFunction(data) {
             try {
-                const response = await fetch('/.netlify/functions/send-order', {
+                const response = await fetch('/send-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
