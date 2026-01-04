@@ -1706,7 +1706,7 @@
                     <div class="card-image-wrapper">
                         <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="lazy">
                         ${badgeHtml}
-                        <div class="badge">${product.count} Photos</div>
+                        <!-- Removed Photo Count Badge -->
                         <div class="card-overlay">
                             <button class="preview-btn" onclick="event.stopPropagation(); openModal(${product.id})">Quick View</button>
                         </div>
@@ -1715,6 +1715,7 @@
                         <h3 class="card-title">${product.name}</h3>
                         <div class="card-meta">
                             <span class="stars">${stars}</span>
+                            <span>${product.tag}</span>
                         </div>
                         <div class="card-footer">
                             <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
@@ -1797,7 +1798,7 @@
             document.getElementById('modal-image').src = getImageUrl(product);
             document.getElementById('modal-title').textContent = product.name;
             const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
-            document.getElementById('modal-desc').textContent = `${product.count} HD Photos • ${priceDisplay}`;
+            document.getElementById('modal-desc').textContent = `${product.count} HD Photos • ${product.tag} • ${priceDisplay}`;
 
             const addBtn = document.getElementById('modal-add-btn');
             if (typeof product.price === 'number') {
