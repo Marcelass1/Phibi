@@ -123,28 +123,44 @@
         }
 
         @media (max-width: 768px) {
-            .btn-text {
-                display: none;
+            .logo {
+                font-size: 1.4rem;
+                /* Slightly smaller logo */
+            }
+
+            .header-inner {
+                gap: 0.5rem;
             }
 
             .telegram-header-btn,
             .cart-btn {
-                padding: 10px;
-                /* Smaller square-ish buttons on mobile */
-                border-radius: 50%;
-                /* Circle on mobile */
-                width: 44px;
-                height: 44px;
-                justify-content: center;
+                padding: 10px 16px;
+                /* Reduced padding but kept shape */
+                font-size: 0.9rem;
+                /* Smaller text */
+                border-radius: var(--radius-full);
+                /* Keep pill shape */
+                width: auto;
+                /* Allow width to fit content */
+                height: auto;
+            }
+
+            .cart-btn .btn-text {
+                display: none;
+                /* Keep Cart text hidden if needed to save space */
+            }
+
+            /* Ensure Telegram button shows text */
+            .telegram-header-btn .btn-text {
+                display: inline;
             }
 
             .telegram-header-btn svg {
-                margin: 0;
+                margin-right: 4px;
             }
 
             .telegram-header-btn {
                 margin-left: 0;
-                /* Reset auto margin */
             }
         }
 
