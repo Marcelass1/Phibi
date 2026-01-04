@@ -50,7 +50,7 @@ ${products}
 
 💰 <b>Total: $${total}</b>
 
-⏰ ${date}`;
+⏰ <b>${date}</b>`;
 
         const data = JSON.stringify({
             chat_id: chatId,
