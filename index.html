@@ -152,6 +152,70 @@
             box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
         }
 
+        .search-results-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-results-dropdown.active {
+            display: flex;
+        }
+
+        .search-result-item {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-result-img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .search-result-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .search-result-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .search-result-price {
+            font-size: 0.8rem;
+            color: var(--accent-purple);
+        }
+
         .search-box svg {
             position: absolute;
             left: 16px;
@@ -1322,7 +1386,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <input type="text" id="search-input" placeholder="Search celebrities...">
+                <input type="text" id="header-search-input" placeholder="Search celebrities...">
+                <div id="header-search-results" class="search-results-dropdown"></div>
             </div>
             <button class="cart-btn" id="cart-btn">
                 🛒 Cart
@@ -1360,7 +1425,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
-            <input type="text" id="search-input" placeholder="Search celebrities...">
+            <input type="text" id="hero-search-input" placeholder="Search celebrities...">
+            <div id="hero-search-results" class="search-results-dropdown"></div>
         </div>
     </section>
 
