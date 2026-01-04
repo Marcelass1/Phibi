@@ -1204,6 +1204,55 @@
                 width: 90%;
                 margin: 0 auto;
             }
+
+            /* --- NEW: 2-Column Mobile Grid --- */
+            .container {
+                padding: 0 1rem 4rem;
+                /* Reduce side padding */
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                /* Force 2 columns */
+                gap: 12px;
+                /* Smaller gap */
+            }
+
+            .card-body {
+                padding: 0.75rem;
+                /* Compact padding */
+            }
+
+            .card-title {
+                font-size: 0.95rem;
+                /* Smaller title */
+                margin-bottom: 0.25rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .card-meta {
+                font-size: 0.75rem;
+                margin-bottom: 0.5rem;
+                flex-wrap: wrap;
+                /* Allow wrapping if needed */
+            }
+
+            .card-price {
+                font-size: 1.1rem;
+            }
+
+            .add-btn {
+                padding: 8px 12px;
+                /* Smaller button */
+                font-size: 0.8rem;
+            }
+
+            .badge {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
         }
 
         .hero h1 {
