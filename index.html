@@ -1862,6 +1862,16 @@
 
             cart.push({ ...product, cartId: Date.now() });
             updateCart();
+
+            // Track Add to Cart
+            if (typeof gtag === 'function') {
+                gtag('event', 'add_to_cart', {
+                    currency: 'USD',
+                    value: product.price,
+                    items: [{ item_id: product.id, item_name: product.name }]
+                });
+            }
+
             showToast(`✅ ${product.name} added to cart!`);
             closeModal();
         }
