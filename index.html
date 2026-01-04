@@ -1434,6 +1434,39 @@
             color: var(--text-muted);
             text-align: right;
         }
+
+        /* Modal Review */
+        .modal-review {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(251, 191, 36, 0.1);
+            /* Gold/Yellow tint */
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: var(--radius-md);
+        }
+
+        .modal-stars {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .modal-review-text {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .modal-reviewer {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: block;
+            text-align: right;
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
@@ -1643,6 +1676,14 @@
             <div class="modal-body">
                 <h2 class="modal-title" id="modal-title"></h2>
                 <p class="modal-desc" id="modal-desc"></p>
+
+                <!-- Dynamic Review in Modal -->
+                <div class="modal-review" id="modal-review" style="display: none;">
+                    <span class="modal-stars">★★★★★</span>
+                    <p class="modal-review-text" id="modal-review-text"></p>
+                    <span class="modal-reviewer" id="modal-reviewer"></span>
+                </div>
+
                 <div class="modal-footer">
                     <button class="btn-secondary" onclick="closeModal()">Close</button>
                     <button class="btn-primary" id="modal-add-btn">Add to Cart</button>
@@ -2143,6 +2184,24 @@
             document.getElementById('modal-title').textContent = product.name;
             const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
             document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay}`;
+
+            // === DYNAMIC TESTIMONIALS ===
+            const reviews = [
+                { text: `"Got the sample instantly on Telegram. Legit service."`, user: "James T. - Verified Buyer" },
+                { text: `"Download link worked perfectly. Quality is 10/10."`, user: "Sarah K. - Verified Buyer" },
+                { text: `"Fastest delivery I've ever seen. Highly recommend."`, user: "Alex M. - Verified Buyer" },
+                { text: `"Was skeptical but the preview proved it's real."`, user: "Mike R. - Verified Buyer" }
+            ];
+
+            // Pick a consistent review based on product ID (so it doesn't change on refresh for same product)
+            const reviewIndex = id % reviews.length;
+            const review = reviews[reviewIndex];
+
+            // Or use Random: const review = reviews[Math.floor(Math.random() * reviews.length)];
+
+            document.getElementById('modal-review-text').textContent = review.text;
+            document.getElementById('modal-reviewer').textContent = review.user;
+            document.getElementById('modal-review').style.display = 'block';
 
             const addBtn = document.getElementById('modal-add-btn');
             if (typeof product.price === 'number') {
