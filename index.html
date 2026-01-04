@@ -2030,21 +2030,23 @@
         }
 
         // === EVENT LISTENERS ===
+        // === EVENT LISTENERS ===
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentCategory = btn.dataset.category;
-                searchInput.value = '';
+
+                // Reset search inputs
+                document.getElementById('header-search-input').value = '';
+                document.getElementById('hero-search-input').value = '';
                 searchQuery = '';
+
                 filterProducts();
             });
         });
 
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            filterProducts();
-        });
+        // Old search listener removed in favor of setupLiveSearch
 
         document.getElementById('cart-btn').addEventListener('click', toggleCartDrawer);
 
