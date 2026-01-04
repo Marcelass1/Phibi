@@ -1,17 +1,32 @@
 const https = require('https');
 
-exports.handler = async function(event, context) {
+// Helper to strip HTML tags for security
+function sanitize(str) {
+    if (!str) return "";
+    return String(str).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+exports.handler = async function (event, context) {
     if (event.httpMethod !== "POST") {
         return { statusCode: 405, body: "Method Not Allowed" };
     }
 
     try {
         const params = JSON.parse(event.body);
-        const products = params.products || "No products";
-        const total = params.total || "0";
-        const country = params.country || "Unknown";
-        const email = params.email || "No Email";
-        const paymentMethod = params.paymentMethod || "Unknown";
+
+        // --- SECURITY: HONEYPOT CHECK ---
+        // If the hidden 'honey' field has any content, it's a bot.
+        if (params.honey) {
+            console.log("Bot detected via honeypot.");
+            return { statusCode: 400, body: "Spam detected" };
+        }
+
+        // --- SECURITY: SANITIZE INPUTS ---
+        const products = sanitize(params.products || "No products");
+        const total = sanitize(params.total || "0");
+        const country = sanitize(params.country || "Unknown");
+        const email = sanitize(params.email || "No Email");
+        const paymentMethod = sanitize(params.paymentMethod || "Unknown");
 
         // Get secrets from Environment Variables
         const botToken = process.env.TELEGRAM_BOT_TOKEN;

@@ -1343,6 +1343,10 @@
             <div class="checkout-summary" id="checkout-summary"></div>
 
             <form class="checkout-form" id="checkout-form">
+                <!-- Honeypot field (hidden from users) -->
+                <input type="text" id="checkout-honey" name="honey" style="display:none !important" tabindex="-1"
+                    autocomplete="off">
+
                 <div class="form-group">
                     <label class="form-label">📧 Email Address *</label>
                     <input type="email" class="form-input" id="checkout-email" placeholder="your@email.com" required>
@@ -1886,8 +1890,9 @@
             submitBtn.textContent = 'Processing...';
 
             const email = document.getElementById('checkout-email').value;
-            const telegram = document.getElementById('checkout-telegram').value; // We can pass this as paymentMethod or extra info
+            const telegram = document.getElementById('checkout-telegram').value;
             const country = document.getElementById('checkout-country').value;
+            const honey = document.getElementById('checkout-honey').value; // Honeypot
             const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
 
             const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}`).join('\n');
@@ -1897,7 +1902,8 @@
                 country: country,
                 total: total.toFixed(2),
                 products: productsList,
-                paymentMethod: `Telegram: ${telegram}` // reusing the paymentMethod field for telegram handle
+                paymentMethod: `Telegram: ${telegram}`,
+                honey: honey // Send hidden field value
             };
 
             const success = await sendToNetlifyFunction(orderData);
