@@ -2298,6 +2298,18 @@
             const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
             document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay}`;
 
+            // Track Quick View (Select Item)
+            if (typeof gtag === 'function') {
+                gtag('event', 'select_item', {
+                    item_list_id: currentCategory,
+                    items: [{
+                        item_id: product.id,
+                        item_name: product.name,
+                        price: product.price
+                    }]
+                });
+            }
+
             // === DYNAMIC TESTIMONIALS ===
             const reviews = [
                 { text: `"Got the {name} sample instantly on Telegram. Legit service."`, user: "James T. - Verified Buyer" },
