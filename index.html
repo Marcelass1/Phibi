@@ -2247,6 +2247,7 @@
                 gtag('event', 'add_to_cart', {
                     currency: 'USD',
                     value: product.price,
+                    celebrity_name: product.name, // Visible in Real-time
                     items: [{ item_id: product.id, item_name: product.name }]
                 });
             }
@@ -2302,6 +2303,7 @@
             if (typeof gtag === 'function') {
                 gtag('event', 'select_item', {
                     item_list_id: currentCategory,
+                    celebrity_name: product.name, // Visible in Real-time
                     items: [{
                         item_id: product.id,
                         item_name: product.name,
