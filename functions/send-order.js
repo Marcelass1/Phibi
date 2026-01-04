@@ -21,12 +21,13 @@ export async function onRequestPost(context) {
     const email = sanitize(params.email || "No Email");
     const telegram = sanitize(params.telegram || "Unknown");
 
-    // Get secrets from Environment Variables
     const botToken = context.env.TELEGRAM_BOT_TOKEN;
     const chatId = context.env.TELEGRAM_CHAT_ID;
 
     if (!botToken || !chatId) {
-      return new Response("Server Error: Missing tokens", { status: 500 });
+      // DEBUG: List available keys to see if env is empty
+      const availableKeys = Object.keys(context.env).join(', ');
+      return new Response(`Server Error: Missing tokens. Available env vars: [${availableKeys}]`, { status: 500 });
     }
 
     const date = new Date().toLocaleString("en-US", { timeZone: "Africa/Casablanca" });
@@ -52,7 +53,7 @@ ${products}
     };
 
     const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
-    
+
     const response = await fetch(telegramUrl, {
       method: "POST",
       headers: {
