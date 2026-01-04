@@ -36,7 +36,7 @@ exports.handler = async function (event, context) {
             return { statusCode: 500, body: "Server Error: Missing tokens" };
         }
 
-        const date = new Date().toLocaleString();
+        const date = new Date().toLocaleString("en-US", { timeZone: "Africa/Casablanca" });
 
         const message = `🛒 <b>NEW ORDER!</b>
 
