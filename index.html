@@ -1410,6 +1410,20 @@
     <!-- TOAST -->
     <div class="toast" id="toast">✅ Added to cart!</div>
 
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="success-overlay">
+        <div class="modal" style="text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 20px;">🎉</div>
+            <h2 class="modal-title">Thank You!</h2>
+            <p class="modal-desc" style="font-size: 1.1em; line-height: 1.6;">
+                Your order has been received.<br>
+                I will contact you on <b>Telegram</b> shortly to complete the process.
+            </p>
+            <button class="btn-primary" onclick="closeSuccessModal()" style="margin-top: 20px; width: 100%;">Got
+                it!</button>
+        </div>
+    </div>
+
     <script>
         // === DATA ===
         const products = [
@@ -1913,7 +1927,7 @@
                 cart = [];
                 updateCart();
                 checkoutForm.reset();
-                showToast('✅ Order placed successfully! We will contact you shortly.');
+                showSuccessModal(); // Show the new modal instead of toast
             } else {
                 showToast('❌ Error placing order. Please try again.');
             }
@@ -1926,8 +1940,21 @@
             if (e.target === checkoutOverlay) closeCheckout();
         });
 
+        // === SUCCESS MODAL LOGIC ===
+        const successOverlay = document.getElementById('success-overlay');
+
+        function showSuccessModal() {
+            successOverlay.classList.add('active');
+        }
+
+        function closeSuccessModal() {
+            successOverlay.classList.remove('active');
+        }
+
         // === INIT ===
         filterProducts();
+
+        // Check if previously added listener exists to avoid duplication issues if any (clean up)
     </script>
 </body>
 
