@@ -1798,7 +1798,7 @@
             document.getElementById('modal-image').src = getImageUrl(product);
             document.getElementById('modal-title').textContent = product.name;
             const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
-            document.getElementById('modal-desc').textContent = `${product.count} HD Photos • ${product.tag} • ${priceDisplay}`;
+            document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay}`;
 
             const addBtn = document.getElementById('modal-add-btn');
             if (typeof product.price === 'number') {
