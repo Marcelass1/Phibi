@@ -1931,17 +1931,24 @@
             checkoutOverlay.classList.remove('active');
         }
 
-        async function sendToNetlifyFunction(data) {
+        async function sendOrder(data) {
             try {
                 const response = await fetch('/send-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
-                return response.ok;
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    console.error('Order failed:', response.status, errText);
+                    return { success: false, error: `Server Error (${response.status}): ${errText}` };
+                }
+
+                return { success: true };
             } catch (error) {
-                console.error('Order error:', error);
-                return false;
+                console.error('Network error:', error);
+                return { success: false, error: 'Network Error: ' + error.message };
             }
         }
 
@@ -1969,20 +1976,23 @@
                 honey: honey
             };
 
-            const success = await sendToNetlifyFunction(orderData);
+            const result = await sendOrder(orderData);
 
-            if (success) {
+            // Re-enable button
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Complete Order';
+
+            if (result.success) {
                 closeCheckout();
                 cart = [];
                 updateCart();
                 checkoutForm.reset();
-                showSuccessModal(); // Show the new modal instead of toast
+                showSuccessModal();
             } else {
-                showToast('❌ Error placing order. Please try again.');
+                showToast(`❌ ${result.error || 'Error placing order'}`);
+                // Also alert for visibility if toast is too short
+                alert(`Error: ${result.error}\n\nMake sure your Telegram Bot Tokens are set in Cloudflare!`);
             }
-
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Complete Order';
         });
 
         checkoutOverlay.addEventListener('click', (e) => {
