@@ -1866,7 +1866,7 @@
 
         // === ELEMENTS ===
         const grid = document.getElementById('product-grid');
-        const searchInput = document.getElementById('search-input');
+        // searchInput removed as we use IDs directly in setupLiveSearch
         const cartBadge = document.getElementById('cart-badge');
         const cartDrawer = document.getElementById('cart-drawer');
         const cartItemsEl = document.getElementById('cart-items');
@@ -2166,7 +2166,8 @@
         }
 
         // === INIT ===
-        renderProducts(products); // Render all products initially
+        // === INIT ===
+        filterProducts(); // Render initial view (Trending)
         updateCart(); // Initialize cart state
 
         // === LIVE SEARCH IMPLEMENTATION ===
