@@ -24,10 +24,25 @@ export async function onRequestPost(context) {
     const botToken = context.env.TELEGRAM_BOT_TOKEN;
     const chatId = context.env.TELEGRAM_CHAT_ID;
 
+    // Deep debug to find why it fails despite keys existing
     if (!botToken || !chatId) {
-      // DEBUG: List available keys to see if env is empty
-      const availableKeys = Object.keys(context.env).join(', ');
-      return new Response(`Server Error: Missing tokens. Available env vars: [${availableKeys}]`, { status: 500 });
+      const debugInfo = {
+        keys: Object.keys(context.env),
+        botToken: {
+          exists: "TELEGRAM_BOT_TOKEN" in context.env,
+          val: context.env.TELEGRAM_BOT_TOKEN, // Cloudflare might hide this in logs, but let's try
+          type: typeof context.env.TELEGRAM_BOT_TOKEN,
+          length: context.env.TELEGRAM_BOT_TOKEN ? context.env.TELEGRAM_BOT_TOKEN.length : 0
+        },
+        chatId: {
+          exists: "TELEGRAM_CHAT_ID" in context.env,
+          type: typeof context.env.TELEGRAM_CHAT_ID,
+          length: context.env.TELEGRAM_CHAT_ID ? context.env.TELEGRAM_CHAT_ID.length : 0
+        }
+      };
+
+      // We return JSON string of debug info to be visible in the alert
+      return new Response(`Server Error: Tokens invalid. Debug: ${JSON.stringify(debugInfo)}`, { status: 500 });
     }
 
     const date = new Date().toLocaleString("en-US", { timeZone: "Africa/Casablanca" });
