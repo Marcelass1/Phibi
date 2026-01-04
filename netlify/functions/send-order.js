@@ -38,24 +38,24 @@ exports.handler = async function (event, context) {
 
         const date = new Date().toLocaleString();
 
-        const message = `🛒 *NEW ORDER!*
+        const message = `🛒 <b>NEW ORDER!</b>
 
-👤 *Customer Info:*
-📧 *Email:* ${email}
-💬 *Telegram:* ${telegram}
-🌍 *Country:* ${country}
+👤 <b>Customer Info:</b>
+📧 <b>Email:</b> ${email}
+💬 <b>Telegram:</b> ${telegram}
+🌍 <b>Country:</b> ${country}
 
-📦 *Items Ordered:*
+📦 <b>Items Ordered:</b>
 ${products}
 
-💰 *Total: $${total}*
+💰 <b>Total: $${total}</b>
 
 ⏰ ${date}`;
 
         const data = JSON.stringify({
             chat_id: chatId,
             text: message,
-            parse_mode: "Markdown"
+            parse_mode: "HTML"
         });
 
         const options = {
