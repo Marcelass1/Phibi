@@ -1541,7 +1541,7 @@
             "Isabela Merced": "https://i.postimg.cc/bJWHRVqc/i-12-qs9a34d1023e24bae2.jpg",
             "Madison Beer": "https://i.postimg.cc/WbhczhHL/madison-39db00e9XXb4b77f7663.jpg",
             "Victoria Justice": "https://i.postimg.cc/gjpy5XLk/1000036380dba145fahbhd18f4175.jpg",
-            "Sweet Anita": "https://i.postimg.cc/wBSWDPXn/photo-2025-12-10-21-27-21-(2).jpg",
+            "Anitta Sweet": "https://i.postimg.cc/wBSWDPXn/photo-2025-12-10-21-27-21-(2).jpg",
             'Gina Lynn "Chicken Fil A Girl"': "https://i.postimg.cc/JhJ3ChX6/IMG-7503afd418a2ab9a4380.jpg",
             "Faith Ordway": "https://i.postimg.cc/9FrPkhrJ/anonyviewer-com-Instagram-faithordway-3742063658336958216-145947331c3edd8e448b8b7df.jpg",
             "Shiftymine": "https://i.postimg.cc/zf0V5yQG/2C258088-1697-4D5E-8E13-53B1F3BAA27B5d3e9703c02625e5.jpg",
@@ -1604,6 +1604,7 @@
             "Maya Higa": "https://i.postimg.cc/P5wF3T6X/100005196791699dbd7f3f6646.jpg",
             "Extra Emily": "https://i.postimg.cc/v8xqHQsZ/image6733a3110697e1ef.jpg",
             "Hadelinemope": "https://i.postimg.cc/65yvN3Jg/MH-bwbikini01-61cd055903ca98fc4.jpg",
+            "Annag": "https://i.postimg.cc/MKHqPf2X/10001007029a11b90e4d68e88c.jpg",
         };
 
         // === CUSTOM DROPDOWN LOGIC ===
@@ -1829,10 +1830,6 @@
             if (e.target === modalOverlay) closeModal();
         });
 
-        // === TELEGRAM CONFIG ===
-        const TELEGRAM_BOT_TOKEN = '8469465232:AAFWNRXWSpLQqNLbY0As8MnIEtZoECt2IcQ';
-        const TELEGRAM_CHAT_ID = '5545955970';
-
         // === CHECKOUT FUNCTIONS ===
         const checkoutOverlay = document.getElementById('checkout-overlay');
         const checkoutForm = document.getElementById('checkout-form');
@@ -1867,21 +1864,16 @@
             checkoutOverlay.classList.remove('active');
         }
 
-        async function sendToTelegram(message) {
-            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        async function sendToNetlifyFunction(data) {
             try {
-                const response = await fetch(url, {
+                const response = await fetch('/.netlify/functions/send-order', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: TELEGRAM_CHAT_ID,
-                        text: message,
-                        parse_mode: 'HTML'
-                    })
+                    body: JSON.stringify(data)
                 });
                 return response.ok;
             } catch (error) {
-                console.error('Telegram error:', error);
+                console.error('Order error:', error);
                 return false;
             }
         }
@@ -1894,29 +1886,28 @@
             submitBtn.textContent = 'Processing...';
 
             const email = document.getElementById('checkout-email').value;
-            const telegram = document.getElementById('checkout-telegram').value;
+            const telegram = document.getElementById('checkout-telegram').value; // We can pass this as paymentMethod or extra info
             const country = document.getElementById('checkout-country').value;
-            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
 
-            const itemsList = cart.map(item => `  • ${item.name} - $${item.price.toFixed(2)}`).join('\n');
+            const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}`).join('\n');
 
-            const message = `🛒 <b>NEW ORDER!</b>\n\n` +
-                `👤 <b>Customer Info:</b>\n` +
-                `📧 Email: ${email}\n` +
-                `💬 Telegram: ${telegram}\n` +
-                `🌍 Country: ${country}\n\n` +
-                `📦 <b>Items Ordered:</b>\n${itemsList}\n\n` +
-                `💰 <b>Total: $${total.toFixed(2)}</b>\n\n` +
-                `⏰ ${new Date().toLocaleString()}`;
+            const orderData = {
+                email: email,
+                country: country,
+                total: total.toFixed(2),
+                products: productsList,
+                paymentMethod: `Telegram: ${telegram}` // reusing the paymentMethod field for telegram handle
+            };
 
-            const success = await sendToTelegram(message);
+            const success = await sendToNetlifyFunction(orderData);
 
             if (success) {
                 closeCheckout();
                 cart = [];
                 updateCart();
                 checkoutForm.reset();
-                showToast('✅ Order placed successfully! Check your Telegram/Email.');
+                showToast('✅ Order placed successfully! We will contact you shortly.');
             } else {
                 showToast('❌ Error placing order. Please try again.');
             }
