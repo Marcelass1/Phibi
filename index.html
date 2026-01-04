@@ -2369,6 +2369,17 @@
                 document.getElementById('hero-search-input').value = '';
                 searchQuery = '';
 
+                document.getElementById('hero-search-input').value = '';
+                searchQuery = '';
+
+                // Track Tab Change
+                if (typeof gtag === 'function') {
+                    gtag('event', 'view_item_list', {
+                        item_list_id: currentCategory,
+                        item_list_name: btn.textContent.trim()
+                    });
+                }
+
                 filterProducts();
             });
         });
