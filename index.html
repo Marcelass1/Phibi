@@ -2166,45 +2166,65 @@
         }
 
         // === INIT ===
-        filterProducts();
+        renderProducts(products); // Render all products initially
+        updateCart(); // Initialize cart state
 
-        // === TYPEWRITER EFFECT FOR SEARCH ===
-        // Note: searchInput is already declared at the top
-        const searchPhrases = ["Search...", "Taylor Swift...", "Streamers...", "New...", "Discover..."];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typeSpeed = 100;
+        // === LIVE SEARCH IMPLEMENTATION ===
+        function setupLiveSearch(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
 
-        function typeWriter() {
-            const currentPhrase = searchPhrases[phraseIndex];
+            if (!input || !results) return;
 
-            if (isDeleting) {
-                searchInput.placeholder = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 50;
-            } else {
-                searchInput.placeholder = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 100;
-            }
+            input.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
 
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // Pause at end
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % searchPhrases.length;
-                typeSpeed = 500; // Pause before new word
-            }
+                // 1. Filter the main grid
+                const filteredGrid = products.filter(p => p.name.toLowerCase().includes(query));
+                renderProducts(filteredGrid);
 
-            setTimeout(typeWriter, typeSpeed);
+                // 2. Handle Dropdown Autocomplete
+                if (query.length === 0) {
+                    results.classList.remove('active');
+                    return;
+                }
+
+                const matches = products.filter(p => p.name.toLowerCase().includes(query)).slice(0, 5); // Top 5
+
+                if (matches.length > 0) {
+                    results.innerHTML = matches.map(product => `
+                        <div class="search-result-item" onclick="openModal(${product.id})">
+                            <img src="${getImageUrl(product)}" class="search-result-img" alt="${product.name}">
+                            <div class="search-result-info">
+                                <span class="search-result-name">${product.name}</span>
+                                <span class="search-result-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                    results.classList.add('active');
+                } else {
+                    results.classList.remove('active');
+                }
+            });
+
+            // Hide dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!input.contains(e.target) && !results.contains(e.target)) {
+                    results.classList.remove('active');
+                }
+            });
+
+            // Show dropdown again if focused and has value
+            input.addEventListener('focus', () => {
+                if (input.value.trim().length > 0) {
+                    results.classList.add('active');
+                }
+            });
         }
 
-        // Start typewriter if search input exists
-        if (searchInput) typeWriter();
-
-        // Check if previously added listener exists to avoid duplication issues if any (clean up)
+        // Initialize search for both Header and Hero inputs
+        setupLiveSearch('header-search-input', 'header-search-results');
+        setupLiveSearch('hero-search-input', 'hero-search-results');
     </script>
 </body>
 
