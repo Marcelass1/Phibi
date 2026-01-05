@@ -2731,23 +2731,28 @@
         // currentUser and cartUnsubscribe are declared at the top
 
         // Login with Google
-        function loginWithGoogle() {
+        // Login with Google
+        window.loginWithGoogle = function () {
+            if (typeof firebase === 'undefined' || typeof auth === 'undefined') {
+                alert("Firebase not loaded. Please disable ad-blockers and refresh.");
+                return;
+            }
             const provider = new firebase.auth.GoogleAuthProvider();
             auth.signInWithPopup(provider)
                 .then((result) => {
                     showToast(`👋 Welcome, ${result.user.displayName}!`);
                 }).catch((error) => {
                     console.error("Login failed:", error);
-                    showToast("❌ Login failed. Try again.");
+                    showToast(`❌ Login failed: ${error.message}`);
                 });
         }
 
         // Logout
-        function logout() {
+        window.logout = function () {
+            if (!auth) return;
             auth.signOut().then(() => {
                 showToast("✅ Logged out successfully");
-                // Clear cart or optionally keep local cart? 
-                // Let's clear it to avoid confusion between accounts
+                // Clear cart locally to avoid confusion
                 cart = [];
                 updateCart(false); // false = don't save to firestore
             });
