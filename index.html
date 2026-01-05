@@ -2389,7 +2389,7 @@
                 `).join('');
             }
 
-            // Sync with Cloud
+            // Sync with Cloud OR Local Storage
             if (shouldSave && typeof saveCartToFirestore === 'function') {
                 saveCartToFirestore();
             }
@@ -2788,40 +2788,94 @@
             }
         }, 100);
 
-        // Save Cart to Firestore (Debounced)
+        // Save Cart Logic (Cloud OR Local)
         let saveTimeout;
         function saveCartToFirestore() {
-            if (!currentUser || !window.db) return;
+            if (!currentUser) {
+                // Not logged in? Save to Local Storage!
+                localStorage.setItem('guestCart', JSON.stringify(cart));
+                return;
+            }
+
+            if (!window.db) return;
+
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
                 window.db.collection('users').doc(currentUser.uid).set({
                     cart: cart,
                     lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
-            }, 1000); // Wait 1 sec after last update
+            }, 1000); // Debounce
         }
 
-        // Load Cart from Firestore
+        // Load Cart from Firestore (with Merge)
         function loadCartFromFirestore() {
             if (!currentUser || !window.db) return;
 
             // Listen for realtime updates
             cartUnsubscribe = window.db.collection('users').doc(currentUser.uid)
                 .onSnapshot((doc) => {
+                    // Check for Guest Cart to Merge
+                    const guestCartStr = localStorage.getItem('guestCart');
+                    let itemsToMerge = [];
+                    if (guestCartStr) {
+                        try {
+                            itemsToMerge = JSON.parse(guestCartStr);
+                        } catch (e) { console.error("Bad guest cart", e); }
+                    }
+
                     if (doc.exists) {
                         const data = doc.data();
-                        if (data.cart && Array.isArray(data.cart)) {
-                            // Merge logic: Simple overwrite for now to keep sync clean
-                            // Or better: If local cart has items that remote doesn't, add them?
-                            // For simplicity: Remote wins (Sync source of truth)
-                            if (JSON.stringify(cart) !== JSON.stringify(data.cart)) {
-                                cart = data.cart;
-                                updateCart(false); // Don't write back what we just read
-                            }
+                        let cloudCart = data.cart || [];
+
+                        // MERGE LOGIC: If we have guest items, add them to cloud
+                        if (itemsToMerge.length > 0) {
+                            console.log("Merging guest items...", itemsToMerge);
+                            // Combine arrays
+                            const combinedCart = [...cloudCart, ...itemsToMerge];
+
+                            // Save immediately to Cloud (Update the Source of Truth)
+                            window.db.collection('users').doc(currentUser.uid).set({
+                                cart: combinedCart,
+                                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                            }, { merge: true });
+
+                            // Clear guest cart so we don't merge again
+                            localStorage.removeItem('guestCart');
+                            // The snapshot will fire again instantly with the new data, so we wait.
+                            return;
+                        }
+
+                        if (JSON.stringify(cart) !== JSON.stringify(cloudCart)) {
+                            cart = cloudCart;
+                            updateCart(false); // Update UI
+                        }
+                    } else {
+                        // New User (No Doc Yet)
+                        if (itemsToMerge.length > 0) {
+                            cart = itemsToMerge;
+                            saveCartToFirestore(); // Create Doc
+                            localStorage.removeItem('guestCart');
                         }
                     }
                 });
         }
+
+        // Initialize: Load Guest Cart if not logged in
+        window.addEventListener('load', () => {
+            const guestCartStr = localStorage.getItem('guestCart');
+            if (guestCartStr && !currentUser) {
+                try {
+                    const savedCart = JSON.parse(guestCartStr);
+                    if (Array.isArray(savedCart)) {
+                        cart = savedCart;
+                        updateCart(false);
+                    }
+                } catch (e) {
+                    console.error("Error loading guest cart", e);
+                }
+            }
+        });
     </script>
 </body>
 
