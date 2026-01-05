@@ -1948,6 +1948,10 @@
                 <input type="text" id="checkout-honey" name="honey" style="display:none !important" tabindex="-1"
                     autocomplete="off">
 
+                <div class="form-group" style="display: none; position: absolute; left: -9999px;">
+                    <label class="form-label">Website</label>
+                    <input type="text" id="checkout-honey" tabindex="-1" autocomplete="off">
+                </div>
                 <div class="form-group">
                     <label class="form-label">📧 Email Address *</label>
                     <input type="email" class="form-input" id="checkout-email" placeholder="your@email.com" required>
@@ -2596,26 +2600,53 @@
         checkoutForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
+            // 1. RATE LIMIT CHECK (Prevent flooding)
+            const lastOrder = localStorage.getItem('lastOrderTime');
+            if (lastOrder && Date.now() - parseInt(lastOrder) < 60000) {
+                showToast('❌ Please wait 1 minute before sending another order.');
+                return;
+            }
+
+            // 2. HONEYPOT CHECK (Catch Bots)
+            const honey = document.getElementById('checkout-honey').value;
+            if (honey) {
+                console.warn('Bot detected by honeypot.');
+                return; // Silent fail
+            }
+
+            const email = document.getElementById('checkout-email').value;
+            const telegram = document.getElementById('checkout-telegram').value;
+
+            // 3. INPUT VALIDATION (Basic Security)
+            // Prevent HTML injection (XSS) by stripping dangerous chars
+            const cleanEmail = email.replace(/[<>]/g, "");
+            const cleanTelegram = telegram.replace(/[<>]/g, "");
+
+            if (!cleanEmail.includes('@') || !cleanEmail.includes('.')) {
+                showToast('❌ Invalid email address.');
+                return;
+            }
+
             const submitBtn = document.getElementById('checkout-submit-btn');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Processing...';
 
-            const email = document.getElementById('checkout-email').value;
-            const telegram = document.getElementById('checkout-telegram').value;
             const country = document.getElementById('checkout-country').value;
-            const honey = document.getElementById('checkout-honey').value; // Honeypot
             const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
 
             const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}`).join('\n');
 
             const orderData = {
-                email: email,
+                email: cleanEmail,
                 country: country,
                 total: total.toFixed(2),
                 products: productsList,
-                telegram: telegram, // Send raw telegram handle
-                honey: honey
+                telegram: cleanTelegram,
+                honey: '' // Send empty to server
             };
+
+            // Set Rate Limit Timestamp
+            localStorage.setItem('lastOrderTime', Date.now().toString());
 
             const result = await sendOrder(orderData);
 
