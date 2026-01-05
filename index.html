@@ -2413,10 +2413,7 @@
                     </div>
                 `).join('');
             }
-            <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
-                    </div >
-                `).join('');
-            }
+
 
             // Sync with Cloud OR Local Storage
             if (shouldSave && typeof saveCartToFirestore === 'function') {
@@ -2435,7 +2432,7 @@
             document.getElementById('modal-image').src = getImageUrl(product);
             document.getElementById('modal-title').textContent = product.name;
             const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
-            document.getElementById('modal-desc').textContent = `${ product.tag } • ${ priceDisplay } `;
+            document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay} `;
 
             // Track Quick View (Select Item)
             if (typeof gtag === 'function') {
@@ -2558,14 +2555,13 @@
             const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
             const summaryEl = document.getElementById('checkout-summary');
             summaryEl.innerHTML = `
-                ${
-                cart.map(item => `
+                ${cart.map(item => `
                     <div class="checkout-summary-row">
                         <span>${item.name}</span>
                         <span>${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}</span>
                     </div>
                 `).join('')
-            }
+                }
             <div class="checkout-summary-row">
                 <span>Total (${cart.length} items)</span>
                 <span>$${total.toFixed(2)}</span>
@@ -2604,7 +2600,7 @@
                 if (!response.ok) {
                     const errText = await response.text();
                     console.error('Order failed:', response.status, errText);
-                    return { success: false, error: `Server Error(${ response.status }): ${ errText } ` };
+                    return { success: false, error: `Server Error(${response.status}): ${errText} ` };
                 }
 
                 return { success: true };
@@ -2651,7 +2647,7 @@
             const country = document.getElementById('checkout-country').value;
             const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
 
-            const productsList = cart.map(item => `• ${ item.name } - ${ typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price } `).join('\n');
+            const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price} `).join('\n');
 
             const orderData = {
                 email: cleanEmail,
@@ -2694,9 +2690,9 @@
                 checkoutForm.reset();
                 showSuccessModal();
             } else {
-                showToast(`❌ ${ result.error || 'Error placing order' } `);
+                showToast(`❌ ${result.error || 'Error placing order'} `);
                 // Also alert for visibility if toast is too short
-                alert(`Error: ${ result.error } \n\nMake sure your Telegram Bot Tokens are set in Cloudflare!`);
+                alert(`Error: ${result.error} \n\nMake sure your Telegram Bot Tokens are set in Cloudflare!`);
             }
         });
 
@@ -2799,10 +2795,10 @@
             const provider = new firebase.auth.GoogleAuthProvider();
             window.auth.signInWithPopup(provider)
                 .then((result) => {
-                    showToast(`👋 Welcome, ${ result.user.displayName } !`);
+                    showToast(`👋 Welcome, ${result.user.displayName} !`);
                 }).catch((error) => {
                     console.error("Login failed:", error);
-                    showToast(`❌ Login failed: ${ error.message }`);
+                    showToast(`❌ Login failed: ${error.message}`);
                 });
         }
 
