@@ -1683,10 +1683,10 @@
 
         gtag('config', 'G-SY7MFS3HQD');
     </script>
-    <!-- Firebase SDKs (Compat) - Deferred for performance -->
     <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-check-compat.js"></script>
 
     <script>
         // Defer init until scripts load
@@ -1707,6 +1707,16 @@
                 firebase.initializeApp(firebaseConfig);
                 window.auth = firebase.auth();
                 window.db = firebase.firestore();
+
+                // Initialize App Check (Security)
+                if (firebase.appCheck) {
+                    const appCheck = firebase.appCheck();
+                    appCheck.activate(
+                        '6LeLKEsaAAAAAI9TrJcNOhdHBZg5nWH2Dob9wdF6', // Public Site Key
+                        true // Enable auto-refresh
+                    );
+                    console.log("🛡️ App Check Activated");
+                }
             } else {
                 console.error("Firebase SDK failed to load");
             }
