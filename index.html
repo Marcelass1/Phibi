@@ -1663,8 +1663,9 @@
 
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const db = firebase.firestore();
+        // Attach to window so they are globally accessible
+        window.auth = firebase.auth();
+        window.db = firebase.firestore();
     </script>
 </head>
 
@@ -2733,12 +2734,12 @@
         // Login with Google
         // Login with Google
         window.loginWithGoogle = function () {
-            if (typeof firebase === 'undefined' || typeof auth === 'undefined') {
+            if (typeof window.firebase === 'undefined' || typeof window.auth === 'undefined') {
                 alert("Firebase not loaded. Please disable ad-blockers and refresh.");
                 return;
             }
             const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithPopup(provider)
+            window.auth.signInWithPopup(provider)
                 .then((result) => {
                     showToast(`👋 Welcome, ${result.user.displayName}!`);
                 }).catch((error) => {
@@ -2749,8 +2750,8 @@
 
         // Logout
         window.logout = function () {
-            if (!auth) return;
-            auth.signOut().then(() => {
+            if (!window.auth) return;
+            window.auth.signOut().then(() => {
                 showToast("✅ Logged out successfully");
                 // Clear cart locally to avoid confusion
                 cart = [];
@@ -2759,35 +2760,41 @@
         }
 
         // Monitor Auth State
-        auth.onAuthStateChanged((user) => {
-            currentUser = user;
-            const loginBtn = document.getElementById('login-btn');
-            const profileDiv = document.getElementById('user-profile');
+        // Wait for auth to be defined if script loads weirdly
+        const checkAuthInterval = setInterval(() => {
+            if (window.auth) {
+                clearInterval(checkAuthInterval);
+                window.auth.onAuthStateChanged((user) => {
+                    currentUser = user;
+                    const loginBtn = document.getElementById('login-btn');
+                    const profileDiv = document.getElementById('user-profile');
 
-            if (user) {
-                // User is signed in.
-                loginBtn.style.display = 'none';
-                profileDiv.style.display = 'block';
-                document.getElementById('user-avatar').src = user.photoURL;
-                document.getElementById('user-name').textContent = user.displayName;
+                    if (user) {
+                        // User is signed in.
+                        loginBtn.style.display = 'none';
+                        profileDiv.style.display = 'block';
+                        document.getElementById('user-avatar').src = user.photoURL;
+                        document.getElementById('user-name').textContent = user.displayName;
 
-                // Sync Cart
-                loadCartFromFirestore();
-            } else {
-                // User is signed out.
-                loginBtn.style.display = 'block';
-                profileDiv.style.display = 'none';
-                if (cartUnsubscribe) cartUnsubscribe();
+                        // Sync Cart
+                        loadCartFromFirestore();
+                    } else {
+                        // User is signed out.
+                        loginBtn.style.display = 'block';
+                        profileDiv.style.display = 'none';
+                        if (cartUnsubscribe) cartUnsubscribe();
+                    }
+                });
             }
-        });
+        }, 100);
 
         // Save Cart to Firestore (Debounced)
         let saveTimeout;
         function saveCartToFirestore() {
-            if (!currentUser) return;
+            if (!currentUser || !window.db) return;
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
-                db.collection('users').doc(currentUser.uid).set({
+                window.db.collection('users').doc(currentUser.uid).set({
                     cart: cart,
                     lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
@@ -2796,10 +2803,10 @@
 
         // Load Cart from Firestore
         function loadCartFromFirestore() {
-            if (!currentUser) return;
+            if (!currentUser || !window.db) return;
 
             // Listen for realtime updates
-            cartUnsubscribe = db.collection('users').doc(currentUser.uid)
+            cartUnsubscribe = window.db.collection('users').doc(currentUser.uid)
                 .onSnapshot((doc) => {
                     if (doc.exists) {
                         const data = doc.data();
