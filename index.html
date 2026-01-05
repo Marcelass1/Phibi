@@ -1567,6 +1567,73 @@
             display: block;
             text-align: right;
         }
+
+        /* Login & Profile */
+        .header-icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-glass);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+
+        .header-icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .user-profile {
+            position: relative;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-secondary);
+            object-fit: cover;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-glass);
+            padding: 10px;
+            border-radius: var(--radius-md);
+            min-width: 150px;
+            display: none;
+            /* JS toggles this */
+            z-index: 1000;
+        }
+
+        .user-profile:hover .user-dropdown {
+            display: block;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .user-dropdown button {
+            width: 100%;
+            background: rgba(255, 0, 0, 0.2);
+            border: none;
+            color: #ffcccc;
+            padding: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
@@ -1576,6 +1643,28 @@
         gtag('js', new Date());
 
         gtag('config', 'G-SY7MFS3HQD');
+    </script>
+    <!-- Firebase SDKs (Compat for easier integration) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1-7MYMKePNaVHH9SiLK0cQheXvdur_4U",
+            authDomain: "celebritypacks-bb1e2.firebaseapp.com",
+            projectId: "celebritypacks-bb1e2",
+            storageBucket: "celebritypacks-bb1e2.firebasestorage.app",
+            messagingSenderId: "1067889288732",
+            appId: "1:1067889288732:web:ad19a5cdd0961c1dad61d9",
+            measurementId: "G-8RWHZE4RMK"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
     </script>
 </head>
 
@@ -1597,6 +1686,18 @@
                     </svg>
                     <span class="btn-text">Join Channel</span>
                 </a>
+
+                <button id="login-btn" class="header-icon-btn" onclick="loginWithGoogle()">
+                    <span>Login</span>
+                </button>
+
+                <div id="user-profile" class="user-profile" style="display: none;">
+                    <img id="user-avatar" src="" alt="Profile" class="user-avatar">
+                    <div class="user-dropdown">
+                        <div id="user-name" class="user-name"></div>
+                        <button onclick="logout()">Logout</button>
+                    </div>
+                </div>
 
                 <button class="cart-btn" id="cart-btn">
                     🛒 <span class="btn-text">Cart</span>
@@ -2261,7 +2362,7 @@
             updateCart();
         }
 
-        function updateCart() {
+        function updateCart(shouldSave = true) {
             cartBadge.textContent = cart.length;
             cartBadge.classList.remove('pulse');
             void cartBadge.offsetWidth;
@@ -2283,6 +2384,11 @@
                         <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
                     </div>
                 `).join('');
+            }
+
+            // Sync with Cloud
+            if (shouldSave && typeof saveCartToFirestore === 'function') {
+                saveCartToFirestore();
             }
         }
 
@@ -2615,8 +2721,94 @@
             });
         }
 
-        // Initialize search for Hero input
+        // Initialize search for both Header and Hero inputs
+        setupLiveSearch('header-search-input', 'header-search-results');
         setupLiveSearch('hero-search-input', 'hero-search-results');
+
+        // === FIREBASE AUTH & CART LOGIC ===
+        let currentUser = null;
+        let cartUnsubscribe = null;
+
+        // Login with Google
+        function loginWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then((result) => {
+                    showToast(`👋 Welcome, ${result.user.displayName}!`);
+                }).catch((error) => {
+                    console.error("Login failed:", error);
+                    showToast("❌ Login failed. Try again.");
+                });
+        }
+
+        // Logout
+        function logout() {
+            auth.signOut().then(() => {
+                showToast("✅ Logged out successfully");
+                // Clear cart or optionally keep local cart? 
+                // Let's clear it to avoid confusion between accounts
+                cart = [];
+                updateCart(false); // false = don't save to firestore
+            });
+        }
+
+        // Monitor Auth State
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            const loginBtn = document.getElementById('login-btn');
+            const profileDiv = document.getElementById('user-profile');
+
+            if (user) {
+                // User is signed in.
+                loginBtn.style.display = 'none';
+                profileDiv.style.display = 'block';
+                document.getElementById('user-avatar').src = user.photoURL;
+                document.getElementById('user-name').textContent = user.displayName;
+
+                // Sync Cart
+                loadCartFromFirestore();
+            } else {
+                // User is signed out.
+                loginBtn.style.display = 'block';
+                profileDiv.style.display = 'none';
+                if (cartUnsubscribe) cartUnsubscribe();
+            }
+        });
+
+        // Save Cart to Firestore (Debounced)
+        let saveTimeout;
+        function saveCartToFirestore() {
+            if (!currentUser) return;
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                db.collection('users').doc(currentUser.uid).set({
+                    cart: cart,
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            }, 1000); // Wait 1 sec after last update
+        }
+
+        // Load Cart from Firestore
+        function loadCartFromFirestore() {
+            if (!currentUser) return;
+
+            // Listen for realtime updates
+            cartUnsubscribe = db.collection('users').doc(currentUser.uid)
+                .onSnapshot((doc) => {
+                    if (doc.exists) {
+                        const data = doc.data();
+                        if (data.cart && Array.isArray(data.cart)) {
+                            // Merge logic: Simple overwrite for now to keep sync clean
+                            // Or better: If local cart has items that remote doesn't, add them?
+                            // For simplicity: Remote wins (Sync source of truth)
+                            if (JSON.stringify(cart) !== JSON.stringify(data.cart)) {
+                                cart = data.cart;
+                                updateCart(false); // Don't write back what we just read
+                            }
+                        }
+                    }
+                });
+        }
     </script>
 </body>
 
