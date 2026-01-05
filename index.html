@@ -1466,6 +1466,10 @@
             padding: 4rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
+            content-visibility: auto;
+            /* Optimization: Skips rendering when off-screen */
+            contain-intrinsic-size: 800px;
+            /* Prevent scroll jumps */
         }
 
         .section-title {
@@ -1644,28 +1648,34 @@
 
         gtag('config', 'G-SY7MFS3HQD');
     </script>
-    <!-- Firebase SDKs (Compat for easier integration) -->
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <!-- Firebase SDKs (Compat) - Deferred for performance -->
+    <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
     <script>
-        // Firebase Config
-        const firebaseConfig = {
-            apiKey: "AIzaSyA1-7MYMKePNaVHH9SiLK0cQheXvdur_4U",
-            authDomain: "celebritypacks-bb1e2.firebaseapp.com",
-            projectId: "celebritypacks-bb1e2",
-            storageBucket: "celebritypacks-bb1e2.firebasestorage.app",
-            messagingSenderId: "1067889288732",
-            appId: "1:1067889288732:web:ad19a5cdd0961c1dad61d9",
-            measurementId: "G-8RWHZE4RMK"
-        };
+        // Defer init until scripts load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Firebase Config
+            const firebaseConfig = {
+                apiKey: "AIzaSyA1-7MYMKePNaVHH9SiLK0cQheXvdur_4U",
+                authDomain: "celebritypacks-bb1e2.firebaseapp.com",
+                projectId: "celebritypacks-bb1e2",
+                storageBucket: "celebritypacks-bb1e2.firebasestorage.app",
+                messagingSenderId: "1067889288732",
+                appId: "1:1067889288732:web:ad19a5cdd0961c1dad61d9",
+                measurementId: "G-8RWHZE4RMK"
+            };
 
-        // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
-        // Attach to window so they are globally accessible
-        window.auth = firebase.auth();
-        window.db = firebase.firestore();
+            // Initialize Firebase
+            if (typeof firebase !== 'undefined') {
+                firebase.initializeApp(firebaseConfig);
+                window.auth = firebase.auth();
+                window.db = firebase.firestore();
+            } else {
+                console.error("Firebase SDK failed to load");
+            }
+        });
     </script>
 </head>
 
