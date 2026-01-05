@@ -1638,6 +1638,41 @@
             border-radius: 4px;
             cursor: pointer;
         }
+
+        /* MOBILE OPTIMIZATIONS */
+        @media (max-width: 600px) {
+
+            .modal,
+            .checkout-modal {
+                width: 95% !important;
+                padding: 1.5rem 1rem !important;
+                /* Less padding */
+                max-height: 85vh;
+                overflow-y: auto;
+            }
+
+            .checkout-title,
+            .modal-title {
+                font-size: 1.5rem !important;
+            }
+
+            .checkout-subtitle,
+            .modal-desc {
+                font-size: 0.9rem !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .form-input,
+            .custom-select-trigger {
+                padding: 12px !important;
+                font-size: 16px !important;
+                /* Prevents iOS Zoom */
+            }
+
+            .checkout-summary-row {
+                font-size: 0.9rem;
+            }
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
