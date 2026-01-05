@@ -2260,6 +2260,8 @@
         let cart = [];
         let currentCategory = 'trending';
         let searchQuery = '';
+        let currentUser = null; // Hoisted for auth
+        let cartUnsubscribe = null; // Hoisted for auth
 
         // === ELEMENTS ===
         const grid = document.getElementById('product-grid');
@@ -2726,8 +2728,7 @@
         setupLiveSearch('hero-search-input', 'hero-search-results');
 
         // === FIREBASE AUTH & CART LOGIC ===
-        let currentUser = null;
-        let cartUnsubscribe = null;
+        // currentUser and cartUnsubscribe are declared at the top
 
         // Login with Google
         function loginWithGoogle() {
