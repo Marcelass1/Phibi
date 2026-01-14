@@ -18,6 +18,7 @@
     <meta property="og:description"
         content="Get instant access to 7,000+ videos and premium photos of your favorite stars.">
     <meta property="og:image" content="https://famedrop.online/preview.jpg">
+    <link rel="canonical" href="https://famedrop.online/">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -2974,6 +2975,52 @@
                     }
                 } catch (e) {
                     console.error("Error loading guest cart", e);
+                }
+            }
+
+            // === SEO: GENERATE JSON-LD SCHEMA ===
+            const schemaData = {
+                "@context": "https://schema.org/",
+                "@type": "ItemList",
+                "itemListElement": products.map((p, index) => ({
+                    "@type": "ListItem",
+                    "position": index + 1,
+                    "item": {
+                        "@type": "Product",
+                        "name": p.name,
+                        "image": getImageUrl(p),
+                        "description": `${p.tag} - Exclusive ${p.category} collection.`,
+                        "offers": {
+                            "@type": "Offer",
+                            "priceCurrency": "USD",
+                            "price": typeof p.price === 'number' ? p.price.toFixed(2) : "0.00",
+                            "availability": typeof p.price === 'number' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
+                        },
+                        "aggregateRating": {
+                            "@type": "AggregateRating",
+                            "ratingValue": (p.popularity / 20).toFixed(1), // Convert 100 scale to 5 stars
+                            "reviewCount": p.count
+                        }
+                    }
+                }))
+            };
+
+            const script = document.createElement('script');
+            script.type = "application/ld+json";
+            script.text = JSON.stringify(schemaData);
+            document.head.appendChild(script);
+
+            // === HASH ROUTING (DIRECT LINKS) ===
+            // Allow opening a product via URL parameter: ?product=123
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            if (productId) {
+                const id = parseInt(productId);
+                if (!isNaN(id)) {
+                    // Small delay to ensure DOM is ready and animations play smoothly
+                    setTimeout(() => {
+                        openModal(id);
+                    }, 500);
                 }
             }
         });
