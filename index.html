@@ -1054,6 +1054,30 @@
             margin-bottom: 1rem;
         }
 
+        .verify-link {
+            display: block;
+            /* Full width */
+            margin-top: 10px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #229ED9;
+            /* Telegram Blue */
+            background: rgba(34, 158, 217, 0.1);
+            border: 1px solid rgba(34, 158, 217, 0.3);
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .verify-link:hover {
+            background: #229ED9;
+            color: white;
+            box-shadow: 0 0 10px rgba(34, 158, 217, 0.4);
+            transform: translateY(-1px);
+        }
+
         .footer-col a {
             display: block;
             color: var(--text-muted);
@@ -2535,7 +2559,9 @@
                             <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
                             <button class="add-btn" ${typeof product.price === 'number' ? `onclick="event.stopPropagation(); addToCart(${product.id})"` : 'disabled style="opacity:0.6; cursor:not-allowed;"'}>${typeof product.price === 'number' ? 'Add to Cart' : 'Coming Soon'}</button>
                         </div>
-                        <a href="https://t.me/+1-wJKedm9wM1MjY0" target="_blank" class="verify-link" onclick="event.stopPropagation()">View Proofs ↗</a>
+                        <a href="https://t.me/+1-wJKedm9wM1MjY0" target="_blank" class="verify-link" onclick="event.stopPropagation();">
+                            <span style="font-size: 1.1em; vertical-align: middle; margin-right: 4px;">✈️</span> Verify on Telegram
+                        </a>
                     </div>
                 `;
                 card.onclick = () => openModal(product.id);
