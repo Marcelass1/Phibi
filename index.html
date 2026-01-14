@@ -2535,6 +2535,7 @@
                             <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
                             <button class="add-btn" ${typeof product.price === 'number' ? `onclick="event.stopPropagation(); addToCart(${product.id})"` : 'disabled style="opacity:0.6; cursor:not-allowed;"'}>${typeof product.price === 'number' ? 'Add to Cart' : 'Coming Soon'}</button>
                         </div>
+                        <a href="https://t.me/+1-wJKedm9wM1MjY0" target="_blank" class="verify-link" onclick="event.stopPropagation()">View Proofs ↗</a>
                     </div>
                 `;
                 card.onclick = () => openModal(product.id);
