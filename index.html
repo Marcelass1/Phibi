@@ -2144,6 +2144,12 @@
                     <button class="btn-secondary" onclick="closeModal()">Close</button>
                     <button class="btn-primary" id="modal-add-btn">Add to Cart</button>
                 </div>
+
+                <a href="https://t.me/+1-wJKedm9wM1MjY0" target="_blank" class="verify-link"
+                    style="margin-top: 15px; width: 100%; box-sizing: border-box;">
+                    <span style="font-size: 1.1em; vertical-align: middle; margin-right: 4px;">✈️</span> Verify on
+                    Telegram
+                </a>
             </div>
         </div>
     </div>
@@ -2559,9 +2565,6 @@
                             <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
                             <button class="add-btn" ${typeof product.price === 'number' ? `onclick="event.stopPropagation(); addToCart(${product.id})"` : 'disabled style="opacity:0.6; cursor:not-allowed;"'}>${typeof product.price === 'number' ? 'Add to Cart' : 'Coming Soon'}</button>
                         </div>
-                        <a href="https://t.me/+1-wJKedm9wM1MjY0" target="_blank" class="verify-link" onclick="event.stopPropagation();">
-                            <span style="font-size: 1.1em; vertical-align: middle; margin-right: 4px;">✈️</span> Verify on Telegram
-                        </a>
                     </div>
                 `;
                 card.onclick = () => openModal(product.id);
