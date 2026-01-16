@@ -3245,10 +3245,11 @@
             if (productId) {
                 const id = parseInt(productId);
                 if (!isNaN(id)) {
-                    // Small delay to ensure DOM is ready and animations play smoothly
-                    setTimeout(() => {
+                    const id = parseInt(productId);
+                    if (!isNaN(id)) {
+                        // Open immediately
                         openModal(id);
-                    }, 500);
+                    }
                 }
             }
         });
