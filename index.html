@@ -793,6 +793,8 @@
         .modal-footer {
             display: flex;
             gap: 12px;
+            flex-wrap: wrap;
+            /* Allow wrapping if needed */
         }
 
         .modal-footer button {
@@ -1804,6 +1806,23 @@
 
             .checkout-summary-row {
                 font-size: 0.9rem;
+            }
+
+            /* Better Modal Button Layout for Mobile */
+            .modal-footer {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            /* Share & Close are side-by-side (auto placement) */
+
+            /* Add to Cart takes full width below */
+            .modal-footer button:last-child {
+                grid-column: 1 / -1;
+                margin-top: 5px;
+                padding: 16px;
+                /* Bigger touch target */
             }
         }
     </style>
