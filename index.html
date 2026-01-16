@@ -2141,6 +2141,7 @@
                 </div>
 
                 <div class="modal-footer">
+                    <button class="btn-secondary" onclick="copyLink()">🔗 Share</button>
                     <button class="btn-secondary" onclick="closeModal()">Close</button>
                     <button class="btn-primary" id="modal-add-btn">Add to Cart</button>
                 </div>
@@ -2731,10 +2732,28 @@
                 addBtn.onclick = null;
             }
             modalOverlay.classList.add('active');
+
+            // Update URL
+            const newUrl = `${window.location.pathname}?product=${id}`;
+            history.pushState({ path: newUrl }, '', newUrl);
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('🔗 Link copied to clipboard!');
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                showToast('❌ Failed to copy link');
+            });
         }
 
         function closeModal() {
             modalOverlay.classList.remove('active');
+
+            // Revert URL (remove query params)
+            const cleanUrl = window.location.pathname;
+            history.pushState({ path: cleanUrl }, '', cleanUrl);
         }
 
         function showToast(message) {
