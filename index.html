@@ -727,7 +727,7 @@
             padding: 2rem;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s;
+            transition: all 0.1s;
         }
 
         .modal-overlay.active {
@@ -748,7 +748,7 @@
             overflow-y: auto;
             /* scroll if needed */
             transform: scale(0.9);
-            transition: transform 0.3s;
+            transition: transform 0.1s;
             box-shadow: 0 0 30px rgba(168, 85, 247, 0.4), 0 0 10px rgba(236, 72, 153, 0.4);
             animation: modalPulse 3s infinite alternate;
         }
@@ -853,8 +853,9 @@
             border: 1px solid var(--border-glass);
             border-radius: var(--radius-lg);
             z-index: 201;
+            z-index: 201;
             box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             flex-direction: column;
             visibility: hidden;
@@ -1143,7 +1144,7 @@
             padding: 2rem;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s;
+            transition: all 0.1s;
         }
 
         .checkout-overlay.active {
@@ -1158,8 +1159,10 @@
             max-width: 450px;
             width: 100%;
             padding: 2rem;
+            width: 100%;
+            padding: 2rem;
             transform: scale(0.9);
-            transition: transform 0.3s;
+            transition: transform 0.1s;
         }
 
         .checkout-overlay.active .checkout-modal {
