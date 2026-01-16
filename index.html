@@ -2750,7 +2750,8 @@
                 addBtn.style.cursor = 'not-allowed';
                 addBtn.onclick = null;
             }
-            modalOverlay.classList.add('active');
+            const overlay = document.getElementById('modal-overlay');
+            if (overlay) overlay.classList.add('active');
 
             // Update URL
             const newUrl = `${window.location.pathname}?product=${id}`;
@@ -2768,7 +2769,8 @@
         }
 
         function closeModal() {
-            modalOverlay.classList.remove('active');
+            const overlay = document.getElementById('modal-overlay');
+            if (overlay) overlay.classList.remove('active');
 
             // Revert URL (remove query params)
             const cleanUrl = window.location.pathname;
@@ -2813,8 +2815,8 @@
 
         document.getElementById('cart-btn').addEventListener('click', toggleCartDrawer);
 
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modal-overlay')) closeModal();
         });
 
         // === CHECKOUT FUNCTIONS ===
@@ -3247,8 +3249,8 @@
                 if (!isNaN(id)) {
                     const id = parseInt(productId);
                     if (!isNaN(id)) {
-                        // Open immediately
-                        openModal(id);
+                        // Open with a tiny safety delay to ensure stack is clear
+                        setTimeout(() => openModal(id), 10);
                     }
                 }
             }
