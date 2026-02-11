@@ -82,6 +82,14 @@
             animation: bgPulse 8s ease-in-out infinite alternate;
         }
 
+        /* Valentine's Theme Overrides */
+        body.valentine-mode .bg-gradient {
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(236, 72, 153, 0.2), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 20%, rgba(225, 29, 72, 0.15), transparent),
+                radial-gradient(ellipse 50% 30% at 50% 80%, rgba(244, 114, 182, 0.15), transparent);
+        }
+
         @keyframes bgPulse {
             0% {
                 opacity: 0.8;
@@ -658,6 +666,28 @@
             background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
         }
 
+        .badge-sale {
+            left: 12px;
+            right: auto;
+            background: linear-gradient(135deg, #e11d48, #be123c);
+            box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
         .card-body {
             padding: 1.25rem;
         }
@@ -693,9 +723,28 @@
             font-family: 'Outfit', sans-serif;
             font-size: 1.5rem;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-text {
             background: var(--gradient-main);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        .old-price {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+
+        .sale-price {
+            color: #fb7185;
+            /* Rose-400 */
+            text-shadow: 0 0 10px rgba(251, 113, 133, 0.3);
         }
 
         .add-btn {
@@ -1921,9 +1970,10 @@
     </header>
 
     <!-- HERO -->
-    <section class="hero">
-        <h1>Exclusive Celebrity Collections</h1>
-        <p>Premium curated image packs of your favorite stars. High-quality, instant digital download.
+    <section class="hero" id="hero-section">
+        <h1 id="hero-title">Exclusive Celebrity Collections</h1>
+        <p id="hero-subtitle">Premium curated image packs of your favorite stars. High-quality, instant digital
+            download.
         </p>
         <div class="stats">
             <div class="stat">
@@ -2539,6 +2589,45 @@
         let currentUser = null; // Hoisted for auth
         let cartUnsubscribe = null; // Hoisted for auth
 
+        // === VALENTINE'S DAY LOGIC ===
+        function getValentineStatus() {
+            const now = new Date();
+            // Start: Now (Feb 11, 2026 for this context)
+            // End: Monday Feb 16, 2026 End of Day
+            const start = new Date('2026-02-11T00:00:00');
+            const end = new Date('2026-02-16T23:59:59');
+
+            return now >= start && now <= end;
+        }
+
+        const isValentineSale = getValentineStatus();
+
+        function getSalePrice(originalPrice) {
+            if (!isValentineSale || typeof originalPrice !== 'number') return originalPrice;
+
+            // "Sweetheart Deals" Lookup Table
+            if (originalPrice >= 69.99) return 55.55;
+            if (originalPrice >= 64.99) return 52.00;
+            if (originalPrice >= 59.99) return 48.00;
+            if (originalPrice >= 49.99) return 39.99;
+            if (originalPrice >= 45.99) return 36.00;
+            if (originalPrice >= 39.99) return 32.00;
+            if (originalPrice >= 35.99) return 28.00;
+
+            return originalPrice; // Fallback
+        }
+
+        // Apply Theme and Content if Sale is Active
+        if (isValentineSale) {
+            document.body.classList.add('valentine-mode');
+            document.addEventListener('DOMContentLoaded', () => {
+                const title = document.getElementById('hero-title');
+                const subtitle = document.getElementById('hero-subtitle');
+                if (title) title.innerHTML = "Valentine's Exclusive Sale 💘";
+                if (subtitle) subtitle.innerHTML = "Limited Time <strong>Sweetheart Deals</strong> on All Collections. Ends Monday!";
+            });
+        }
+
         // === ELEMENTS ===
         const grid = document.getElementById('product-grid');
         // searchInput removed as we use IDs directly in setupLiveSearch
@@ -2564,10 +2653,32 @@
                 card.style.transitionDelay = `${i * 50}ms`;
 
                 let badgeHtml = '';
-                if (product.hot) badgeHtml = '<div class="badge badge-hot">🔥 HOT</div>';
-                else if (product.isNew) badgeHtml = '<div class="badge badge-new">✨ NEW</div>';
+                // Sale Badge takes priority
+                if (isValentineSale && typeof product.price === 'number') {
+                    badgeHtml = '<div class="badge badge-sale">💘 SALE</div>';
+                } else if (product.hot) {
+                    badgeHtml = '<div class="badge badge-hot">🔥 HOT</div>';
+                } else if (product.isNew) {
+                    badgeHtml = '<div class="badge badge-new">✨ NEW</div>';
+                }
 
                 const stars = '★'.repeat(Math.min(5, Math.floor(product.popularity / 20))) + '☆'.repeat(5 - Math.min(5, Math.floor(product.popularity / 20)));
+
+                // Price Logic
+                let priceHtml = '';
+                if (typeof product.price === 'number') {
+                    if (isValentineSale) {
+                        const salePrice = getSalePrice(product.price);
+                        priceHtml = `
+                            <span class="old-price">$${product.price.toFixed(2)}</span>
+                            <span class="sale-price">$${salePrice.toFixed(2)}</span>
+                        `;
+                    } else {
+                        priceHtml = `<span class="price-text">$${product.price.toFixed(2)}</span>`;
+                    }
+                } else {
+                    priceHtml = `<span class="price-text">${product.price}</span>`;
+                }
 
                 card.innerHTML = `
                     <div class="card-image-wrapper">
@@ -2585,7 +2696,7 @@
                             <span>${product.tag}</span>
                         </div>
                         <div class="card-footer">
-                            <div class="card-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</div>
+                            <div class="card-price">${priceHtml}</div>
                             <button class="add-btn" ${typeof product.price === 'number' ? `onclick="event.stopPropagation(); addToCart(${product.id})"` : 'disabled style="opacity:0.6; cursor:not-allowed;"'}>${typeof product.price === 'number' ? 'Add to Cart' : 'Coming Soon'}</button>
                         </div>
                     </div>
@@ -2618,14 +2729,19 @@
             const product = products.find(p => p.id === id);
             if (!product) return;
 
-            cart.push({ ...product, cartId: Date.now() });
+            // Calculate final price (Sale or Regular)
+            const finalPrice = getSalePrice(product.price);
+
+            // Store the specific price at time of add (so it persists even if sale ends while in cart, conceptually)
+            cart.push({ ...product, price: finalPrice, originalPrice: product.price, cartId: Date.now() });
             updateCart();
 
             // Track Add to Cart
             if (typeof gtag === 'function') {
                 gtag('event', 'add_to_cart', {
                     currency: 'USD',
-                    value: product.price,
+                    currency: 'USD',
+                    value: getSalePrice(product.price),
                     celebrity_name: product.name, // Visible in Real-time
                     items: [{ item_id: product.id, item_name: product.name }]
                 });
@@ -2692,7 +2808,18 @@
 
             document.getElementById('modal-image').src = getImageUrl(product);
             document.getElementById('modal-title').textContent = product.name;
-            const priceDisplay = typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price;
+
+            // Price Display in Modal
+            let priceDisplay = product.price;
+            if (typeof product.price === 'number') {
+                if (isValentineSale) {
+                    const salePrice = getSalePrice(product.price);
+                    priceDisplay = `$${salePrice.toFixed(2)} (Sale)`;
+                } else {
+                    priceDisplay = '$' + product.price.toFixed(2);
+                }
+            }
+
             document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay} `;
 
             // Track Quick View (Select Item)
@@ -2703,7 +2830,7 @@
                     items: [{
                         item_id: product.id,
                         item_name: product.name,
-                        price: product.price
+                        price: getSalePrice(product.price)
                     }]
                 });
             }
