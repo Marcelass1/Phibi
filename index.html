@@ -3067,17 +3067,19 @@
             document.getElementById('modal-title').textContent = product.name;
 
             // Price Display in Modal
-            let priceDisplay = product.price;
+            let priceHtml = '';
             if (typeof product.price === 'number') {
                 if (isValentineSale) {
                     const salePrice = getSalePrice(product.price);
-                    priceDisplay = `$${salePrice.toFixed(2)} (Sale)`;
+                    priceHtml = `<span class="old-price" style="font-size: 0.9em;">$${product.price.toFixed(2)}</span> <span class="sale-price" style="font-size: 1.1em;">$${salePrice.toFixed(2)}</span>`;
                 } else {
-                    priceDisplay = '$' + product.price.toFixed(2);
+                    priceHtml = `$${product.price.toFixed(2)}`;
                 }
+            } else {
+                priceHtml = product.price; // "Coming Soon" etc.
             }
 
-            document.getElementById('modal-desc').textContent = `${product.tag} • ${priceDisplay} `;
+            document.getElementById('modal-desc').innerHTML = `${product.tag} • ${priceHtml} `;
 
             // Track Quick View (Select Item)
             if (typeof gtag === 'function') {
