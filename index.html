@@ -1876,14 +1876,158 @@
                 gap: 10px;
             }
 
-            /* Share & Close are side-by-side (auto placement) */
-
-            /* Add to Cart takes full width below */
             .modal-footer button:last-child {
                 grid-column: 1 / -1;
                 margin-top: 5px;
                 padding: 16px;
-                /* Bigger touch target */
+            }
+        }
+
+        /* === DYNAMIC VISUALS CSS === */
+        #hero-title {
+            min-height: 1.2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .typing-text {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: var(--accent-pink);
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .countdown-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(225, 29, 72, 0.15);
+            /* Red/Pink tint */
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(225, 29, 72, 0.2);
+            animation: fade-up 0.5s ease-out forwards;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #fbcfe8;
+            /* Pink-200 */
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown-timer {
+            font-family: 'Courier New', monospace;
+            /* Monospace for stability */
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #fff, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .countdown-banner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 20px;
+            }
+
+            .typing-text {
+                font-size: 1.8rem;
+                /* Smaller on mobile */
+            }
+        }
+
+        /* === DYNAMIC VISUALS CSS === */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--accent-pink);
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .countdown-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(225, 29, 72, 0.15);
+            /* Red/Pink tint */
+            border: 1px solid rgba(225, 29, 72, 0.3);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(225, 29, 72, 0.2);
+            animation: fade-up 0.5s ease-out forwards;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #fbcfe8;
+            /* Pink-200 */
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown-timer {
+            font-family: 'Courier New', monospace;
+            /* Monospace for stability */
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #fff, #fbcfe8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .countdown-banner {
+                flex-direction: column;
+                gap: 4px;
+                padding: 10px 20px;
             }
         }
     </style>
@@ -1980,7 +2124,16 @@
 
     <!-- HERO -->
     <section class="hero" id="hero-section">
-        <h1 id="hero-title">Exclusive Celebrity Collections</h1>
+        <h1 id="hero-title">
+            <span class="typing-text">Valentine's Exclusive Sale 💘</span><span class="cursor">|</span>
+        </h1>
+
+        <!-- COUNTDOWN -->
+        <div id="countdown-banner" class="countdown-banner" style="display:none;">
+            <span class="countdown-label">Sale Ends In:</span>
+            <span id="countdown-timer" class="countdown-timer">00d 00h 00m 00s</span>
+        </div>
+
         <p id="hero-subtitle">Premium curated image packs of your favorite stars. High-quality, instant digital
             download.
         </p>
@@ -2630,11 +2783,106 @@
         if (isValentineSale) {
             document.body.classList.add('valentine-mode');
             document.addEventListener('DOMContentLoaded', () => {
-                const title = document.getElementById('hero-title');
                 const subtitle = document.getElementById('hero-subtitle');
-                if (title) title.innerHTML = "Valentine's Exclusive Sale 💘";
                 if (subtitle) subtitle.innerHTML = "Limited Time <strong>Sweetheart Deals</strong> on All Collections. Ends Monday!";
+
+                // Show Banner
+                const banner = document.getElementById('countdown-banner');
+                if (banner) banner.style.display = 'inline-flex';
+
+                // Start Dynamic Features
+                initTypingEffect();
+                initCountdown();
             });
+        } else {
+            // Hide countdown if not sale
+            const banner = document.getElementById('countdown-banner');
+            if (banner) banner.style.display = 'none';
+
+            // Static Title fallback
+            const title = document.getElementById('hero-title');
+            if (title) title.innerHTML = "Exclusive Celebrity Collections";
+        }
+
+        // === TYPING EFFECT ===
+        function initTypingEffect() {
+            const textElement = document.querySelector('.typing-text');
+            if (!textElement) return;
+
+            const phrases = [
+                "Valentine's Exclusive Sale 💘",
+                "Treat Yourself Today 🎁",
+                "Sweetheart Deals Inside ✨",
+                "Limited Time Only ⏳"
+            ];
+
+            let phraseIndex = 0;
+            let charIndex = phrases[0].length;
+            let isDeleting = false;
+            let timeoutId = null;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+
+                if (isDeleting) {
+                    textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let typeSpeed = 100;
+                if (isDeleting) typeSpeed = 50;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    typeSpeed = 2000; // Pause at end
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 500; // Pause before next
+                }
+
+                timeoutId = setTimeout(type, typeSpeed);
+            }
+            // Start loop
+            setTimeout(() => { isDeleting = true; type(); }, 2000);
+        }
+
+        // === COUNTDOWN TIMER ===
+        function initCountdown() {
+            const timerElement = document.getElementById('countdown-timer');
+            const banner = document.getElementById('countdown-banner');
+            if (!timerElement || !banner) return;
+
+            // End Date: Feb 16, 2026 23:59:59
+            const endDate = new Date('2026-02-16T23:59:59').getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = endDate - now;
+
+                if (distance < 0) {
+                    banner.style.display = 'none';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const d = days < 10 ? "0" + days : days;
+                const h = hours < 10 ? "0" + hours : hours;
+                const m = minutes < 10 ? "0" + minutes : minutes;
+                const s = seconds < 10 ? "0" + seconds : seconds;
+
+                timerElement.textContent = `${d}d ${h}h ${m}m ${s}s`;
+            }
+
+            setInterval(updateTimer, 1000);
+            updateTimer();
         }
 
         // === ELEMENTS ===
