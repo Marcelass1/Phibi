@@ -2125,7 +2125,7 @@
     <!-- HERO -->
     <section class="hero" id="hero-section">
         <h1 id="hero-title">
-            <span class="typing-text">Valentine's Exclusive Sale 💘</span><span class="cursor">|</span>
+            <span class="typing-text">All Premium Packs Capped at $49.99 💸</span><span class="cursor">|</span>
         </h1>
 
         <!-- COUNTDOWN -->
@@ -2608,6 +2608,9 @@
         ];
 
         const customImages = {
+            "Sunday and Demitra": "https://i.postimg.cc/65LGbfrj/Comfy-UI-00517-792a0a1fe76f7938.png",
+            "Caitlin Clark": "https://i.postimg.cc/g0MVSHWr/637445564-snapinsta-to-541508550-18521901820020105-8097975070470488108-n.jpg",
+            "Blackpink": "https://i.postimg.cc/kg3tfhRF/blackpink-ice-cream-lisa-uhdpaper-com-hd-3-2728.jpg",
             "LilyPichu": "https://i.postimg.cc/tJNMz5DT/i-can-be-ur-angle-lovely-photography-and-style-by-sytography-wowza-latex-was-a-new-experience-12f7e.jpg",
             "Kylie Jenner": "https://i.postimg.cc/s2VTDsgG/kylie-53dfa1da59eefee2c1.jpg",
             "Pokimane": "https://i.postimg.cc/63MztZbg/photo-2025-10-26-12-01-02.jpg",
@@ -2616,7 +2619,7 @@
             "Billie Eilish": "https://i.postimg.cc/vHfq644m/photo-2024-11-20-14-13-06.jpg",
             "Sydney Sweeney": "https://i.postimg.cc/rm50925X/671414648-sydney-429afa696e80e756ca8.jpg",
             "Florence Pugh": "https://i.postimg.cc/k4gzQq0M/4re02pajnjrf16082d1164663b267.jpg",
-            "Olivia Rodrigo": "https://i.postimg.cc/k4gzQq0M/4re02pajnjrf16082d1164663b267.jpg",
+            "Olivia Rodrigo": "https://i.postimg.cc/CKW1xRC8/00039-2248606582b0d57223620429e2.png",
             "Charli D'Amelio": "https://i.postimg.cc/SRPcTFgQ/313192459-726813592339660-6016100102989116370-n.jpg",
             "Sabrina Carpenter": "https://i.postimg.cc/FzFwNcbg/sabrina-carpenter-5120xs2880-17425.jpg",
             "Taylor Swift": "https://i.postimg.cc/FHqMQ7ng/G2UIo-Jvb-MAALFPx7550a740848ac316.jpg",
@@ -2765,44 +2768,36 @@
         const isValentineSale = getValentineStatus();
 
         function getSalePrice(originalPrice) {
-            if (!isValentineSale || typeof originalPrice !== 'number') return originalPrice;
+            if (typeof originalPrice !== 'number') return originalPrice;
 
-            // "Sweetheart Deals" Lookup Table
-            if (originalPrice >= 69.99) return 55.55;
-            if (originalPrice >= 64.99) return 52.00;
-            if (originalPrice >= 59.99) return 48.00;
-            if (originalPrice >= 49.99) return 39.99;
-            if (originalPrice >= 45.99) return 36.00;
-            if (originalPrice >= 39.99) return 32.00;
-            if (originalPrice >= 35.99) return 28.00;
+            // Permanent Discount: All packs strictly ABOVE $49.99 are now $49.99
+            if (originalPrice > 49.99) {
+                if (originalPrice >= 59.99) return 49.99;
+            }
 
-            return originalPrice; // Fallback
+            // Fallback: If it's a Valentine's sale and under $49.99, it used to have discounts. 
+            // We'll keep the Valentine flag check for anything else if needed, but the > $49.99 is permanent.
+            if (!isValentineSale) return originalPrice;
+
+            return originalPrice;
         }
 
         // Apply Theme and Content if Sale is Active
         if (isValentineSale) {
             document.body.classList.add('valentine-mode');
-            document.addEventListener('DOMContentLoaded', () => {
-                const subtitle = document.getElementById('hero-subtitle');
-                if (subtitle) subtitle.innerHTML = "Limited Time <strong>Sweetheart Deals</strong> on All Collections. Ends Monday!";
+        }
 
-                // Show Banner
-                const banner = document.getElementById('countdown-banner');
-                if (banner) banner.style.display = 'inline-flex';
+        document.addEventListener('DOMContentLoaded', () => {
+            const subtitle = document.getElementById('hero-subtitle');
+            if (subtitle) subtitle.innerHTML = "Premium curated image packs. <strong>All collections are now capped at $49.99 maximum!</strong> No exceptions.";
 
-                // Start Dynamic Features
-                initTypingEffect();
-                initCountdown();
-            });
-        } else {
-            // Hide countdown if not sale
+            // Hide Banner
             const banner = document.getElementById('countdown-banner');
             if (banner) banner.style.display = 'none';
 
-            // Static Title fallback
-            const title = document.getElementById('hero-title');
-            if (title) title.innerHTML = "Exclusive Celebrity Collections";
-        }
+            // Start Dynamic Features
+            initTypingEffect();
+        });
 
         // === TYPING EFFECT ===
         function initTypingEffect() {
@@ -2810,10 +2805,10 @@
             if (!textElement) return;
 
             const phrases = [
-                "Valentine's Exclusive Sale 💘",
-                "Treat Yourself Today 🎁",
-                "Sweetheart Deals Inside ✨",
-                "Limited Time Only ⏳"
+                "All Premium Packs Capped at $49.99 💸",
+                "Massive Price Drop ⬇️",
+                "Instant Digital Deliveries ⚡",
+                "Exclusive Collections Unlocked 🔓"
             ];
 
             let phraseIndex = 0;
@@ -2924,8 +2919,14 @@
                 // Price Logic
                 let priceHtml = '';
                 if (typeof product.price === 'number') {
-                    if (isValentineSale) {
-                        const salePrice = getSalePrice(product.price);
+                    const salePrice = getSalePrice(product.price);
+                    // If the item is on sale (salePrice is less than original price)
+                    if (salePrice < product.price) {
+                        priceHtml = `
+                            <span class="old-price">$${product.price.toFixed(2)}</span>
+                            <span class="sale-price">$${salePrice.toFixed(2)}</span>
+                        `;
+                    } else if (isValentineSale) { // Keep Valentine logic for others if needed
                         priceHtml = `
                             <span class="old-price">$${product.price.toFixed(2)}</span>
                             <span class="sale-price">$${salePrice.toFixed(2)}</span>
@@ -3069,8 +3070,10 @@
             // Price Display in Modal
             let priceHtml = '';
             if (typeof product.price === 'number') {
-                if (isValentineSale) {
-                    const salePrice = getSalePrice(product.price);
+                const salePrice = getSalePrice(product.price);
+                if (salePrice < product.price) {
+                    priceHtml = `<span class="old-price" style="font-size: 0.9em;">$${product.price.toFixed(2)}</span> <span class="sale-price" style="font-size: 1.1em;">$${salePrice.toFixed(2)}</span>`;
+                } else if (isValentineSale) {
                     priceHtml = `<span class="old-price" style="font-size: 0.9em;">$${product.price.toFixed(2)}</span> <span class="sale-price" style="font-size: 1.1em;">$${salePrice.toFixed(2)}</span>`;
                 } else {
                     priceHtml = `$${product.price.toFixed(2)}`;
