@@ -2006,7 +2006,6 @@
         .countdown-label {
             font-size: 0.9rem;
             color: #fbcfe8;
-            /* Pink-200 */
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -2014,7 +2013,6 @@
 
         .countdown-timer {
             font-family: 'Courier New', monospace;
-            /* Monospace for stability */
             font-size: 1.1rem;
             font-weight: 700;
             color: #fff;
@@ -2029,6 +2027,136 @@
                 gap: 4px;
                 padding: 10px 20px;
             }
+        }
+
+        /* === BUNDLE DEAL BANNER === */
+        .bundle-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, rgba(168,85,247,0.18), rgba(236,72,153,0.18));
+            border: 1px solid rgba(168,85,247,0.35);
+            border-radius: var(--radius-lg);
+            padding: 18px 32px;
+            margin: 0 auto 2.5rem;
+            max-width: 860px;
+            position: relative;
+            overflow: hidden;
+            animation: bundleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .bundle-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(168,85,247,0.08), transparent);
+            animation: shimmer 2.5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes bundleGlow {
+            0%   { box-shadow: 0 0 20px rgba(168,85,247,0.2); }
+            100% { box-shadow: 0 0 40px rgba(236,72,153,0.35); }
+        }
+
+        .bundle-icon {
+            font-size: 2rem;
+            animation: bounceIcon 1.8s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-6px); }
+        }
+
+        .bundle-text {
+            text-align: left;
+        }
+
+        .bundle-text strong {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bundle-text span {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .bundle-cta {
+            padding: 12px 28px;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: var(--radius-full);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(168,85,247,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .bundle-cta:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 0 30px rgba(236,72,153,0.6);
+        }
+
+        @media (max-width: 600px) {
+            .bundle-banner { flex-direction: column; text-align: center; padding: 16px; }
+            .bundle-text { text-align: center; }
+        }
+
+        /* === CART BUNDLE SAVINGS BADGE === */
+        .cart-bundle-savings {
+            background: linear-gradient(135deg, rgba(74,222,128,0.15), rgba(34,197,94,0.1));
+            border: 1px solid rgba(74,222,128,0.4);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin: 8px 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4ade80;
+            animation: savingsPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes savingsPulse {
+            0%, 100% { box-shadow: 0 0 6px rgba(74,222,128,0.2); }
+            50%       { box-shadow: 0 0 16px rgba(74,222,128,0.45); }
+        }
+
+        .cart-bundle-savings .savings-amount {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+        }
+
+        .cart-upsell-hint {
+            background: rgba(168,85,247,0.1);
+            border: 1px dashed rgba(168,85,247,0.4);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            margin: 8px 0 4px;
+            font-size: 0.85rem;
+            color: var(--accent-purple);
+            text-align: center;
+            font-weight: 500;
         }
     </style>
     <!-- Google tag (gtag.js) -->
@@ -2166,6 +2294,16 @@
             <div id="hero-search-results" class="search-results-dropdown"></div>
         </div>
     </section>
+
+    <!-- BUNDLE DEAL BANNER -->
+    <div class="bundle-banner" id="bundle-banner" style="margin-left:auto;margin-right:auto;width:calc(100% - 4rem);max-width:860px;">
+        <div class="bundle-icon">🎁</div>
+        <div class="bundle-text">
+            <strong>🔥 VIP Duo Bundle: Any 2 Packs for $65.99!</strong>
+            <span>Add a 2nd pack for only $16. The $33.99 discount applies automatically at checkout.</span>
+        </div>
+        <button class="bundle-cta" onclick="document.querySelector('.tabs-container').scrollIntoView({behavior:'smooth'})">Browse Packs ↓</button>
+    </div>
 
     <!-- TABS -->
     <div class="tabs-container">
@@ -3007,7 +3145,15 @@
                 });
             }
 
-            showToast(`✅ ${product.name} added to cart!`);
+            // Upsell toast: nudge buyer to grab a second pack
+            const numericInCart = cart.filter(i => typeof i.price === 'number').length;
+            if (numericInCart === 1) {
+                setTimeout(() => showToast(`🎁 Add 1 more pack to save $${BUNDLE_DISCOUNT}!`), 1800);
+            } else if (numericInCart >= 2) {
+                setTimeout(() => showToast(`🎉 Bundle deal unlocked! $${BUNDLE_DISCOUNT} off applied!`), 800);
+            } else {
+                showToast(`✅ ${product.name} added to cart!`);
+            }
             closeModal();
         }
 
@@ -3027,18 +3173,35 @@
                 .replace(/'/g, "&#039;");
         }
 
+        // === BUNDLE DEAL CONFIG ===
+        const BUNDLE_MIN_ITEMS = 2;   // Minimum packs to qualify
+        const BUNDLE_DISCOUNT  = 33.99;  // $ off when qualified
+
+        function getBundleDiscount() {
+            const numericItems = cart.filter(i => typeof i.price === 'number');
+            return numericItems.length >= BUNDLE_MIN_ITEMS ? BUNDLE_DISCOUNT : 0;
+        }
+
         function updateCart(shouldSave = true) {
             cartBadge.textContent = cart.length;
             cartBadge.classList.remove('pulse');
             void cartBadge.offsetWidth;
             cartBadge.classList.add('pulse');
 
-            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const subtotal = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const discount = getBundleDiscount();
+            const total = Math.max(0, subtotal - discount);
             cartTotalEl.textContent = `$${total.toFixed(2)}`;
 
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
             } else {
+                let extraHtml = '';
+                if (discount > 0) {
+                    extraHtml = `<div class="cart-bundle-savings">🎉 <span class="savings-amount">Bundle Deal: -$${discount.toFixed(2)} saved!</span></div>`;
+                } else if (cart.filter(i => typeof i.price === 'number').length === 1) {
+                    extraHtml = `<div class="cart-upsell-hint">➕ Add 1 more pack to unlock <b>$${BUNDLE_DISCOUNT} off</b> your order!</div>`;
+                }
                 cartItemsEl.innerHTML = cart.map(item => `
                     <div class="cart-item">
                         <img src="${getImageUrl(item)}" alt="${escapeHtml(item.name)}" class="cart-item-image">
@@ -3048,9 +3211,8 @@
                         </div>
                         <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
                     </div>
-                `).join('');
+                `).join('') + extraHtml;
             }
-
 
             // Sync with Cloud OR Local Storage
             if (shouldSave && typeof saveCartToFirestore === 'function') {
@@ -3224,7 +3386,9 @@
             }
 
             // Update summary
-            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const subtotal = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const discount  = getBundleDiscount();
+            const total     = Math.max(0, subtotal - discount);
             const summaryEl = document.getElementById('checkout-summary');
             summaryEl.innerHTML = `
                 ${cart.map(item => `
@@ -3232,12 +3396,16 @@
                         <span>${item.name}</span>
                         <span>${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}</span>
                     </div>
-                `).join('')
-                }
-            <div class="checkout-summary-row">
-                <span>Total (${cart.length} items)</span>
-                <span>$${total.toFixed(2)}</span>
-            </div>
+                `).join('')}
+                ${discount > 0 ? `
+                <div class="checkout-summary-row" style="color:#4ade80;font-weight:700;">
+                    <span>🎁 Bundle Discount (${cart.length} packs)</span>
+                    <span>-$${discount.toFixed(2)}</span>
+                </div>` : ''}
+                <div class="checkout-summary-row" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:6px;padding-top:8px;">
+                    <span>Total (${cart.length} item${cart.length > 1 ? 's' : ''})</span>
+                    <span>$${total.toFixed(2)}</span>
+                </div>
             `;
 
             toggleCartDrawer();
@@ -3317,7 +3485,8 @@
             submitBtn.textContent = 'Processing...';
 
             const country = document.getElementById('checkout-country').value;
-            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const subtotalRaw = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
+            const total = Math.max(0, subtotalRaw - getBundleDiscount());
 
             const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price} `).join('\n');
 
