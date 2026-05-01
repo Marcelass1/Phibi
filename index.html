@@ -2256,11 +2256,6 @@
             <span class="typing-text">All Premium Packs Capped at $49.99 💸</span><span class="cursor">|</span>
         </h1>
 
-        <!-- COUNTDOWN -->
-        <div id="countdown-banner" class="countdown-banner" style="display:inline-flex;">
-            <span class="countdown-label">Bundle Offer Ends In:</span>
-            <span id="countdown-timer" class="countdown-timer">00d 00h 00m 00s</span>
-        </div>
 
         <p id="hero-subtitle">Premium curated image packs of your favorite stars. High-quality, instant digital
             download.
@@ -2295,15 +2290,6 @@
         </div>
     </section>
 
-    <!-- BUNDLE DEAL BANNER -->
-    <div class="bundle-banner" id="bundle-banner" style="margin-left:auto;margin-right:auto;width:calc(100% - 4rem);max-width:860px;">
-        <div class="bundle-icon">🎁</div>
-        <div class="bundle-text">
-            <strong>🔥 VIP Duo Bundle: Any 2 Packs for $65.99!</strong>
-            <span>Add a 2nd pack for only $16. The $33.99 discount applies automatically at checkout.</span>
-        </div>
-        <button class="bundle-cta" onclick="document.querySelector('.tabs-container').scrollIntoView({behavior:'smooth'})">Browse Packs ↓</button>
-    </div>
 
     <!-- TABS -->
     <div class="tabs-container">
@@ -2931,13 +2917,9 @@
             const subtitle = document.getElementById('hero-subtitle');
             if (subtitle) subtitle.innerHTML = "Premium curated image packs. <strong>All collections are now capped at $49.99 maximum!</strong> No exceptions.";
 
-            // Show Banner
-            const banner = document.getElementById('countdown-banner');
-            if (banner) banner.style.display = 'inline-flex';
-
             // Start Dynamic Features
             initTypingEffect();
-            initCountdown();
+
         });
 
         // === TYPING EFFECT ===
@@ -2984,41 +2966,6 @@
             }
             // Start loop
             setTimeout(() => { isDeleting = true; type(); }, 2000);
-        }
-
-        // === COUNTDOWN TIMER ===
-        function initCountdown() {
-            const timerElement = document.getElementById('countdown-timer');
-            const banner = document.getElementById('countdown-banner');
-            if (!timerElement || !banner) return;
-
-            // End Date: April 20, 2026 23:59:59
-            const endDate = new Date('2026-04-20T23:59:59').getTime();
-
-            function updateTimer() {
-                const now = new Date().getTime();
-                const distance = endDate - now;
-
-                if (distance < 0) {
-                    banner.style.display = 'none';
-                    return;
-                }
-
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                const d = days < 10 ? "0" + days : days;
-                const h = hours < 10 ? "0" + hours : hours;
-                const m = minutes < 10 ? "0" + minutes : minutes;
-                const s = seconds < 10 ? "0" + seconds : seconds;
-
-                timerElement.textContent = `${d}d ${h}h ${m}m ${s}s`;
-            }
-
-            setInterval(updateTimer, 1000);
-            updateTimer();
         }
 
         // === ELEMENTS ===
@@ -3147,14 +3094,7 @@
             }
 
             // Upsell toast: nudge buyer to grab a second pack
-            const numericInCart = cart.filter(i => typeof i.price === 'number').length;
-            if (numericInCart === 1) {
-                setTimeout(() => showToast(`🎁 Add 1 more pack to save $${BUNDLE_DISCOUNT}!`), 1800);
-            } else if (numericInCart >= 2) {
-                setTimeout(() => showToast(`🎉 Bundle deal unlocked! $${BUNDLE_DISCOUNT} off applied!`), 800);
-            } else {
-                showToast(`✅ ${product.name} added to cart!`);
-            }
+            showToast(`✅ ${product.name} added to cart!`);
             closeModal();
         }
 
@@ -3174,35 +3114,18 @@
                 .replace(/'/g, "&#039;");
         }
 
-        // === BUNDLE DEAL CONFIG ===
-        const BUNDLE_MIN_ITEMS = 2;   // Minimum packs to qualify
-        const BUNDLE_DISCOUNT  = 33.99;  // $ off when qualified
-
-        function getBundleDiscount() {
-            const numericItems = cart.filter(i => typeof i.price === 'number');
-            return numericItems.length >= BUNDLE_MIN_ITEMS ? BUNDLE_DISCOUNT : 0;
-        }
-
         function updateCart(shouldSave = true) {
             cartBadge.textContent = cart.length;
             cartBadge.classList.remove('pulse');
             void cartBadge.offsetWidth;
             cartBadge.classList.add('pulse');
 
-            const subtotal = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
-            const discount = getBundleDiscount();
-            const total = Math.max(0, subtotal - discount);
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
             cartTotalEl.textContent = `$${total.toFixed(2)}`;
 
             if (cart.length === 0) {
                 cartItemsEl.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
             } else {
-                let extraHtml = '';
-                if (discount > 0) {
-                    extraHtml = `<div class="cart-bundle-savings">🎉 <span class="savings-amount">Bundle Deal: -$${discount.toFixed(2)} saved!</span></div>`;
-                } else if (cart.filter(i => typeof i.price === 'number').length === 1) {
-                    extraHtml = `<div class="cart-upsell-hint">➕ Add 1 more pack to unlock <b>$${BUNDLE_DISCOUNT} off</b> your order!</div>`;
-                }
                 cartItemsEl.innerHTML = cart.map(item => `
                     <div class="cart-item">
                         <img src="${getImageUrl(item)}" alt="${escapeHtml(item.name)}" class="cart-item-image">
@@ -3212,7 +3135,7 @@
                         </div>
                         <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
                     </div>
-                `).join('') + extraHtml;
+                `).join('');
             }
 
             // Sync with Cloud OR Local Storage
@@ -3387,9 +3310,7 @@
             }
 
             // Update summary
-            const subtotal = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
-            const discount  = getBundleDiscount();
-            const total     = Math.max(0, subtotal - discount);
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
             const summaryEl = document.getElementById('checkout-summary');
             summaryEl.innerHTML = `
                 ${cart.map(item => `
@@ -3398,11 +3319,6 @@
                         <span>${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price}</span>
                     </div>
                 `).join('')}
-                ${discount > 0 ? `
-                <div class="checkout-summary-row" style="color:#4ade80;font-weight:700;">
-                    <span>🎁 Bundle Discount (${cart.length} packs)</span>
-                    <span>-$${discount.toFixed(2)}</span>
-                </div>` : ''}
                 <div class="checkout-summary-row" style="border-top:1px solid rgba(255,255,255,0.1);margin-top:6px;padding-top:8px;">
                     <span>Total (${cart.length} item${cart.length > 1 ? 's' : ''})</span>
                     <span>$${total.toFixed(2)}</span>
@@ -3486,8 +3402,7 @@
             submitBtn.textContent = 'Processing...';
 
             const country = document.getElementById('checkout-country').value;
-            const subtotalRaw = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
-            const total = Math.max(0, subtotalRaw - getBundleDiscount());
+            const total = cart.reduce((sum, item) => sum + (typeof item.price === 'number' ? item.price : 0), 0);
 
             const productsList = cart.map(item => `• ${item.name} - ${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : item.price} `).join('\n');
 
