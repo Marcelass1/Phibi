@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog – FameDrop Updates, News & Guides</title>
+    <meta name="description" content="Read the latest news, updates, and guides from FameDrop. Discover top celebrity image packs, influencer trends, and exclusive digital collectibles.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://famedrop.online/blog/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://famedrop.online/blog/">
+    <meta property="og:title" content="Blog – FameDrop Updates, News & Guides">
+    <meta property="og:description" content="Read the latest news, updates, and guides from FameDrop. Discover top celebrity image packs, influencer trends, and exclusive digital collectibles.">
+    <meta property="og:image" content="https://famedrop.online/preview.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --gradient-main: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            --radius-lg: 20px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(168, 85, 247, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 20%, rgba(236, 72, 153, 0.08), transparent);
+            z-index: -1;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 1rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover { color: #fff; }
+
+        main {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168,85,247,0.5);
+            box-shadow: 0 10px 30px rgba(168,85,247,0.15);
+        }
+
+        .blog-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-main);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .blog-card:hover::before { opacity: 1; }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: var(--accent-pink);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .blog-excerpt {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--accent-purple);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .blog-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+
+    <header>
+        <div class="header-inner">
+            <a href="/" class="logo">✨ FameDrop</a>
+            <a href="/" class="back-btn">← Back to Store</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>FameDrop Blog</h1>
+            <p>News, guides, and updates from the world of premium digital collectibles.</p>
+        </div>
+
+        <div class="blog-grid">
+            <a href="/blog/welcome-to-famedrop" class="blog-card">
+                <div class="blog-meta">Announcement · May 9, 2026</div>
+                <h2 class="blog-title">Welcome to FameDrop – Your #1 Source for Celebrity Packs</h2>
+                <p class="blog-excerpt">Discover what FameDrop is, how it works, and why thousands of fans choose us for premium celebrity content.</p>
+                <div class="read-more">Read Article →</div>
+            </a>
+
+            <a href="/blog/top-twitch-streamer-packs-2026" class="blog-card">
+                <div class="blog-meta">Guide · May 9, 2026</div>
+                <h2 class="blog-title">Top 5 Twitch Streamer Photo Packs of 2026</h2>
+                <p class="blog-excerpt">Explore the most demanded and exclusive content packs from top streamers like Amouranth, Pokimane, and more.</p>
+                <div class="read-more">Read Article →</div>
+            </a>
+
+            <a href="/blog/exclusive-digital-collectibles-trend" class="blog-card">
+                <div class="blog-meta">Insights · May 9, 2026</div>
+                <h2 class="blog-title">Why Exclusive Digital Collectibles Are Trending</h2>
+                <p class="blog-excerpt">The digital creator economy is booming. Learn why fans are shifting towards exclusive, curated digital packs.</p>
+                <div class="read-more">Read Article →</div>
+            </a>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -2160,6 +2160,155 @@
             text-align: center;
             font-weight: 500;
         }
+
+        /* === HOW IT WORKS === */
+        .how-it-works {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-main);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: rgba(168,85,247,0.3);
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(168,85,247,0.3));
+        }
+
+        .step-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* === FOMO TICKER === */
+        .fomo-ticker {
+            position: fixed;
+            bottom: 30px;
+            left: -400px;
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 85, 247, 0.15);
+            z-index: 1000;
+            transition: left 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 320px;
+        }
+
+        .fomo-ticker.show {
+            left: 30px;
+        }
+
+        .fomo-icon {
+            background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.2));
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(168,85,247,0.3);
+        }
+
+        .fomo-content p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .fomo-content p strong {
+            color: var(--accent-purple);
+            font-weight: 700;
+        }
+
+        .fomo-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .fomo-ticker {
+                bottom: -100px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 90%;
+                max-width: none;
+                transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .fomo-ticker.show {
+                left: 50%;
+                bottom: 20px;
+            }
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
@@ -2303,6 +2452,28 @@
         <button class="tab-btn" data-category="influencer">💎 Influencers</button>
     </div>
 
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <h2>How FameDrop Works</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-icon">🛍️</div>
+                <h3>1. Choose a Pack</h3>
+                <p>Browse our exclusive collection of celebrity and influencer packs.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">💳</div>
+                <h3>2. Secure Checkout</h3>
+                <p>Pay securely. No hidden fees or subscriptions.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">⚡</div>
+                <h3>3. Instant Delivery</h3>
+                <p>Get instant access to your digital files via our Telegram bot.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- GRID -->
     <div class="container">
         <div class="grid" id="product-grid"></div>
@@ -2444,12 +2615,11 @@
             <h2 style="font-family:'Outfit',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;">📝 From the Blog</h2>
             <p style="color:rgba(255,255,255,0.6);font-size:1rem;">Tips, news, and updates from the FameDrop team</p>
         </div>
-        <a href="/blog/welcome-to-famedrop" style="display:flex;align-items:center;gap:1.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem 2rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(168,85,247,0.5)';this.style.boxShadow='0 0 30px rgba(168,85,247,0.2)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,255,255,0.1)';this.style.boxShadow='none'">
-            <div style="font-size:3rem;flex-shrink:0;">✨</div>
+        <a href="/blog/" style="display:flex;align-items:center;gap:1.5rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem 2rem;text-decoration:none;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(168,85,247,0.5)';this.style.boxShadow='0 0 30px rgba(168,85,247,0.2)'" onmouseout="this.style.transform='';this.style.borderColor='rgba(255,255,255,0.1)';this.style.boxShadow='none'">
+            <div style="font-size:3rem;flex-shrink:0;">📚</div>
             <div style="flex:1;">
-                <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.4rem;">Announcement · May 9, 2026</div>
-                <div style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.4rem;">Welcome to FameDrop – Your #1 Source for Celebrity Packs</div>
-                <div style="color:rgba(255,255,255,0.6);font-size:0.92rem;">Discover what FameDrop is, how it works, and why thousands of fans choose us for premium celebrity content.</div>
+                <div style="font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.4rem;">View All Blog Posts</div>
+                <div style="color:rgba(255,255,255,0.6);font-size:0.92rem;">Read our latest updates, news, and SEO-optimized guides.</div>
             </div>
             <div style="font-size:1.5rem;flex-shrink:0;color:rgba(255,255,255,0.4);">→</div>
         </a>
@@ -2489,6 +2659,7 @@
             </div>
             <div class="footer-col">
                 <h4>Blog</h4>
+                <a href="/blog/">All Posts</a>
                 <a href="/blog/welcome-to-famedrop">Welcome to FameDrop</a>
             </div>
             <div class="footer-col">
@@ -3757,7 +3928,45 @@
                 }
             }
         });
+
+        // === FOMO TICKER ===
+        const fomoNames = ["Amouranth Pack", "Pokimane Pack", "Corinna Kopf Pack", "Sydney Sweeney Pack", "Belle Delphine Pack", "Ana de Armas Pack", "Valkyrae Pack"];
+        const fomoLocations = ["Germany", "United States", "United Kingdom", "Canada", "Australia", "France", "Spain", "Netherlands", "Sweden", "Switzerland"];
+        
+        function showFomoTicker() {
+            const ticker = document.getElementById('fomo-ticker');
+            if (!ticker) return;
+            
+            const randomName = fomoNames[Math.floor(Math.random() * fomoNames.length)];
+            const randomLocation = fomoLocations[Math.floor(Math.random() * fomoLocations.length)];
+            const textEl = document.getElementById('fomo-text');
+            
+            textEl.innerHTML = `Someone in <strong>${randomLocation}</strong> just bought the <strong>${randomName}</strong>!`;
+            
+            ticker.classList.add('show');
+            
+            setTimeout(() => {
+                ticker.classList.remove('show');
+            }, 5000);
+        }
+
+        // Show first notification after 5 seconds, then every 15-25 seconds
+        setTimeout(() => {
+            showFomoTicker();
+            setInterval(() => {
+                showFomoTicker();
+            }, Math.floor(Math.random() * 10000) + 15000);
+        }, 5000);
     </script>
+
+    <!-- FOMO TICKER -->
+    <div id="fomo-ticker" class="fomo-ticker">
+        <div class="fomo-icon">🛒</div>
+        <div class="fomo-content">
+            <p id="fomo-text">Someone in Germany just bought the Amouranth Pack!</p>
+            <span class="fomo-time">Just now</span>
+        </div>
+    </div>
 </body>
 
 </html>
