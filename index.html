@@ -4005,8 +4005,26 @@
             
             const randomLocation = fomoLocations[Math.floor(Math.random() * fomoLocations.length)];
             const textEl = document.getElementById('fomo-text');
+            const timeEl = document.querySelector('.fomo-time');
             
             textEl.innerHTML = `Someone in <strong>${randomLocation}</strong> just bought the <strong>${randomName}</strong>!`;
+            
+            if (timeEl) {
+                const rand = Math.random();
+                let timeStr = "";
+                if (rand < 0.1) {
+                    timeStr = "Just now";
+                } else if (rand < 0.5) {
+                    timeStr = Math.floor(Math.random() * 59) + 1 + " minutes ago";
+                } else if (rand < 0.85) {
+                    const hrs = Math.floor(Math.random() * 23) + 1;
+                    timeStr = hrs === 1 ? "1 hour ago" : hrs + " hours ago";
+                } else {
+                    const days = Math.floor(Math.random() * 3) + 1;
+                    timeStr = days === 1 ? "1 day ago" : days + " days ago";
+                }
+                timeEl.textContent = timeStr;
+            }
             
             ticker.classList.add('show');
             
