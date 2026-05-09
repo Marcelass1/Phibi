@@ -2442,15 +2442,7 @@
     </section>
 
 
-    <!-- TABS -->
-    <div class="tabs-container">
-        <button class="tab-btn" data-category="all">📚 All</button>
-        <button class="tab-btn active" data-category="trending">🔥 Trending</button>
-        <button class="tab-btn" data-category="actress">🎬 Actresses</button>
-        <button class="tab-btn" data-category="singer">🎤 Singers</button>
-        <button class="tab-btn" data-category="streamer">💻 Streamers</button>
-        <button class="tab-btn" data-category="influencer">💎 Influencers</button>
-    </div>
+
 
     <!-- HOW IT WORKS -->
     <section class="how-it-works">
@@ -2473,6 +2465,17 @@
             </div>
         </div>
     </section>
+
+    <!-- TABS -->
+    <div class="tabs-container">
+        <button class="tab-btn" data-category="all">📚 All</button>
+        <button class="tab-btn active" data-category="trending">🔥 Trending</button>
+        <button class="tab-btn" data-category="best-seller">💎 Best Sellers</button>
+        <button class="tab-btn" data-category="actress">🎬 Actresses</button>
+        <button class="tab-btn" data-category="singer">🎤 Singers</button>
+        <button class="tab-btn" data-category="streamer">💻 Streamers</button>
+        <button class="tab-btn" data-category="influencer">💎 Influencers</button>
+    </div>
 
     <!-- GRID -->
     <div class="container">
@@ -3255,6 +3258,8 @@
                 items = items.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
             } else if (currentCategory === 'trending') {
                 items = items.sort((a, b) => b.popularity - a.popularity).slice(0, 20);
+            } else if (currentCategory === 'best-seller') {
+                items = items.sort((a, b) => b.popularity - a.popularity).slice(0, 8);
             } else if (currentCategory === 'all') {
                 // Show all items, sorted by popularity
                 items = items.sort((a, b) => b.popularity - a.popularity);
