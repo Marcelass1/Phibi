@@ -2833,11 +2833,24 @@
                 <!-- TRUST BADGES -->
                 <div class="trust-badges" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
                     <p style="color: rgba(255,255,255,0.5); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Guaranteed Safe & Secure Checkout</p>
-                    <div style="display: flex; justify-content: center; gap: 20px; align-items: center; flex-wrap: wrap;">
-                        <img src="https://img.icons8.com/color/144/visa.png" height="28" alt="Visa">
-                        <img src="https://img.icons8.com/color/144/mastercard.png" height="32" alt="Mastercard">
-                        <img src="https://img.icons8.com/color/144/bitcoin--v1.png" height="32" alt="Bitcoin">
-                        <img src="https://img.icons8.com/color/144/verified-badge.png" height="30" alt="Secure">
+                    <div style="display: flex; justify-content: center; gap: 16px; align-items: center; flex-wrap: wrap;">
+                        <!-- Visa -->
+                        <div style="background: white; padding: 0 8px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 48px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="14" alt="Visa">
+                        </div>
+                        <!-- Mastercard -->
+                        <div style="background: white; padding: 0 8px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 48px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" height="20" alt="Mastercard">
+                        </div>
+                        <!-- Bitcoin -->
+                        <div style="background: white; padding: 0 8px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 48px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" height="22" alt="Bitcoin">
+                        </div>
+                        <!-- Secure Badge -->
+                        <div style="background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: #4ade80; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 10px; border-radius: 4px; font-size: 12px; font-weight: 700; gap: 6px; letter-spacing: 0.5px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                            SECURE
+                        </div>
                     </div>
                 </div>
             </form>
@@ -3983,14 +3996,25 @@
         });
 
         // === FOMO TICKER ===
-        const fomoNames = ["Amouranth Pack", "Pokimane Pack", "Corinna Kopf Pack", "Sydney Sweeney Pack", "Belle Delphine Pack", "Ana de Armas Pack", "Valkyrae Pack"];
-        const fomoLocations = ["Germany", "United States", "United Kingdom", "Canada", "Australia", "France", "Spain", "Netherlands", "Sweden", "Switzerland"];
+        const fomoLocations = [
+            "Germany", "United States", "United Kingdom", "Canada", "Australia", 
+            "France", "Spain", "Netherlands", "Sweden", "Switzerland",
+            "Italy", "Norway", "Denmark", "Finland", "Belgium", 
+            "Austria", "New Zealand", "Ireland", "Japan", "South Korea",
+            "Brazil", "Mexico", "Singapore", "United Arab Emirates", "South Africa"
+        ];
         
         function showFomoTicker() {
             const ticker = document.getElementById('fomo-ticker');
             if (!ticker) return;
             
-            const randomName = fomoNames[Math.floor(Math.random() * fomoNames.length)];
+            // Dynamically get a random pack from all available products
+            let randomName = "an Exclusive Pack";
+            if (typeof products !== 'undefined' && products.length > 0) {
+                const randomProduct = products[Math.floor(Math.random() * products.length)];
+                randomName = randomProduct.name;
+            }
+            
             const randomLocation = fomoLocations[Math.floor(Math.random() * fomoLocations.length)];
             const textEl = document.getElementById('fomo-text');
             
@@ -4003,12 +4027,18 @@
             }, 5000);
         }
 
-        // Show first notification after 5 seconds, then every 15-25 seconds
+        // Show first notification after 5 seconds, then every 12-25 seconds
         setTimeout(() => {
             showFomoTicker();
-            setInterval(() => {
-                showFomoTicker();
-            }, Math.floor(Math.random() * 10000) + 15000);
+            // Create a randomized interval effect
+            function scheduleNext() {
+                const randomDelay = Math.floor(Math.random() * 13000) + 12000; // 12-25 seconds
+                setTimeout(() => {
+                    showFomoTicker();
+                    scheduleNext();
+                }, randomDelay);
+            }
+            scheduleNext();
         }, 5000);
     </script>
 
