@@ -2309,6 +2309,21 @@
                 bottom: 20px;
             }
         }
+        
+        @keyframes pulseScarcity {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+        .pulse-dot-red {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: pulseScarcity 2s infinite;
+        }
     </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY7MFS3HQD"></script>
@@ -2687,6 +2702,17 @@
             <div class="modal-body">
                 <h2 class="modal-title" id="modal-title"></h2>
                 <p class="modal-desc" id="modal-desc"></p>
+                
+                <!-- SCARCITY ALERT -->
+                <div id="modal-scarcity" style="margin-top: 15px; padding: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 12px; text-align: center; display: none;">
+                    <div style="color: #ef4444; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; display: flex; align-items: center; justify-content: center;">
+                        <span class="pulse-dot-red"></span>
+                        <span id="live-viewers">12</span> people are viewing this right now
+                    </div>
+                    <div style="color: #fca5a5; font-size: 0.85rem; font-weight: 500;">
+                        ⏳ Limited Time: Only <span id="stock-left" style="font-weight: 800; text-decoration: underline;">3</span> sets left at this price!
+                    </div>
+                </div>
 
                 <!-- Dynamic Review in Modal -->
                 <div class="modal-review" id="modal-review" style="display: none;">
@@ -2801,6 +2827,17 @@
                     <button type="button" class="checkout-cancel" onclick="closeCheckout()">Cancel</button>
                     <button type="submit" class="checkout-submit" id="checkout-submit-btn">Complete
                         Order</button>
+                </div>
+                
+                <!-- TRUST BADGES -->
+                <div class="trust-badges" style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                    <p style="color: rgba(255,255,255,0.5); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Guaranteed Safe & Secure Checkout</p>
+                    <div style="display: flex; justify-content: center; gap: 18px; align-items: center; opacity: 0.7; filter: grayscale(1);">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/1200px-Visa_Inc._logo.svg.png" height="14" alt="Visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" height="20" alt="Mastercard">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Bitcoin.svg/1200px-Bitcoin.svg.png" height="20" alt="Bitcoin">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Norton_by_Symantec_logo.svg/1200px-Norton_by_Symantec_logo.svg.png" height="22" alt="Norton Secured">
+                    </div>
                 </div>
             </form>
         </div>
@@ -3414,6 +3451,16 @@
             document.getElementById('modal-review-text').textContent = reviewText;
             document.getElementById('modal-reviewer').textContent = reviewerName;
             document.getElementById('modal-review').style.display = 'block';
+
+            // SCARCITY LOGIC
+            const viewerEl = document.getElementById('live-viewers');
+            const stockEl = document.getElementById('stock-left');
+            const scarcityContainer = document.getElementById('modal-scarcity');
+            if (viewerEl && stockEl && scarcityContainer) {
+                viewerEl.textContent = Math.floor(Math.random() * (48 - 12 + 1)) + 12;
+                stockEl.textContent = Math.floor(Math.random() * (5 - 2 + 1)) + 2;
+                scarcityContainer.style.display = 'block';
+            }
 
             const addBtn = document.getElementById('modal-add-btn');
             if (typeof product.price === 'number') {
