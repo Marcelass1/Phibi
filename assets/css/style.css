@@ -2547,3 +2547,34 @@ header .telegram-header-btn:hover { background: #204967; box-shadow: none; trans
 @media (prefers-reduced-motion: reduce) {
     .modal, .modal-overlay, .cart-drawer { transition: none; animation: none; }
 }
+
+
+/* Phase 4.6: typography and spacing rhythm */
+body { line-height: 1.55; }
+.section-title, .how-it-works h2, .content-section h2, .newsletter h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -.035em;
+    margin-bottom: 1.25rem;
+}
+.content-section h3, .step-card h3, .content-card h4 {
+    line-height: 1.3;
+    letter-spacing: -.015em;
+}
+.content-section p, .step-card p, .newsletter p {
+    line-height: 1.7;
+}
+.how-it-works, .reviews-section, .newsletter {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.card-price, .cart-total, .stat-value { font-variant-numeric: tabular-nums; }
+.card-meta { line-height: 1.45; }
+@media (min-width: 769px) {
+    .grid { gap: clamp(1.25rem, 2vw, 2rem); }
+    .card-body { padding: 1.4rem; }
+}
+@media (max-width: 768px) {
+    .section-title, .how-it-works h2, .content-section h2, .newsletter h3 { margin-bottom: 1rem; }
+    .card-body { padding: .85rem; }
+}
