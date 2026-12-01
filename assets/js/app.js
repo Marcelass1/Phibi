@@ -523,6 +523,24 @@
             cartDrawer.classList.toggle('active');
         }
 
+        let productModalPreviousFocus = null;
+        document.addEventListener('keydown', (event) => {
+            const overlay = document.getElementById('modal-overlay');
+            if (!overlay || !overlay.classList.contains('active')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeModal();
+            } else if (event.key === 'Tab') {
+                const items = Array.from(overlay.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')).filter(el => el.getClientRects().length > 0);
+                if (!items.length) return;
+                const first = items[0], last = items[items.length - 1];
+                if (!items.includes(document.activeElement) || (event.shiftKey && document.activeElement === first) || (!event.shiftKey && document.activeElement === last)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first).focus();
+                }
+            }
+        });
+
         function openModal(id) {
             const product = products.find(p => p.id === id);
             if (!product) return;
@@ -616,7 +634,11 @@
                 addBtn.onclick = null;
             }
             const overlay = document.getElementById('modal-overlay');
-            if (overlay) overlay.classList.add('active');
+            if (overlay) {
+                if (!overlay.classList.contains('active')) productModalPreviousFocus = document.activeElement;
+                overlay.classList.add('active');
+                overlay.querySelector('.modal-close')?.focus();
+            }
 
             // Update URL
             const newUrl = `${window.location.pathname}?product=${id}`;
@@ -635,7 +657,11 @@
 
         function closeModal() {
             const overlay = document.getElementById('modal-overlay');
-            if (overlay) overlay.classList.remove('active');
+            if (overlay && overlay.classList.contains('active')) {
+                overlay.classList.remove('active');
+                if (productModalPreviousFocus?.isConnected) productModalPreviousFocus.focus();
+                productModalPreviousFocus = null;
+            }
 
             // Revert URL (remove query params)
             const cleanUrl = window.location.pathname;
