@@ -2313,3 +2313,10 @@
         animation: none;
     }
 }
+
+/* Accessible keyboard focus indicators */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #0a0a1a;
+}
