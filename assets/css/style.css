@@ -2329,3 +2329,12 @@
     .search-box { min-width: 0; }
     .search-box input { font-size: 16px; }
 }
+
+/* Keep loading placeholders visible without motion. */
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+        background: rgba(255, 255, 255, 0.12);
+        background-size: auto;
+    }
+}
