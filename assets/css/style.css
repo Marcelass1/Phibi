@@ -2507,3 +2507,43 @@ header .telegram-header-btn:hover { background: #204967; box-shadow: none; trans
 @media (prefers-reduced-motion: reduce) {
     .search-box input, .search-result-item { transition: none; }
 }
+
+
+/* Phase 4.5: premium product and cart dialogs */
+.modal-overlay { background: rgba(5,4,12,.84); }
+.modal {
+    position: relative;
+    background: linear-gradient(155deg,#21172f,#100d1d 65%);
+    border: 1px solid #634087;
+    border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    animation: none;
+    max-height: 90dvh;
+}
+.modal:has(.modal-image) { max-width: 460px; }
+.modal-image { height: clamp(180px,34vh,300px); border-radius: 21px 21px 0 0; }
+.modal-body { padding: 1.5rem; }
+.modal-title { letter-spacing: -.035em; line-height: 1.2; }
+.modal-desc { line-height: 1.65; }
+.modal-footer { border-top: 1px solid rgba(192,132,252,.2); padding-top: 1rem; }
+.modal-close { z-index: 2; background: #21182e; border: 1px solid #76509a; }
+.cart-drawer {
+    width: calc(100% - 24px);
+    max-width: 490px;
+    background: #171222;
+    border: 1px solid #634087;
+    border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+.cart-drawer-header, .cart-drawer-footer { background: rgba(168,85,247,.05); }
+.cart-item { border: 1px solid rgba(168,85,247,.18); border-radius: 14px; }
+.cart-item-image { border-radius: 10px; flex-shrink: 0; }
+.cart-item-info { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+    .modal-overlay { padding: 12px; }
+    .modal { width: 100%; }
+    .modal-body, .cart-drawer-header, .cart-drawer-footer { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .modal, .modal-overlay, .cart-drawer { transition: none; animation: none; }
+}
