@@ -522,11 +522,11 @@
 
     <!-- SUCCESS MODAL -->
     <div class="modal-overlay" id="success-overlay">
-        <div class="modal" style="text-align: center;">
+        <div class="modal" role="dialog" aria-labelledby="success-title" aria-describedby="success-description" style="text-align: center;">
             <button class="modal-close" aria-label="Close confirmation" onclick="closeSuccessModal()">✕</button>
-            <div style="font-size: 50px; margin-bottom: 20px;">🎉</div>
-            <h2 class="modal-title">Thank You!</h2>
-            <p class="modal-desc" style="font-size: 1.1em; line-height: 1.6;">
+            <div aria-hidden="true" style="font-size: 50px; margin-bottom: 20px;">🎉</div>
+            <h2 class="modal-title" id="success-title">Thank You!</h2>
+            <p class="modal-desc" id="success-description" style="font-size: 1.1em; line-height: 1.6;">
                 Your order has been received.<br>
                 I will contact you on <b>Telegram</b> shortly to complete the process.
             </p>
