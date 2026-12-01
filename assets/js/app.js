@@ -291,7 +291,7 @@
             if (subtitle) subtitle.innerHTML = "Premium curated image packs. <strong>All collections are now capped at $49.99 maximum!</strong> No exceptions.";
 
             // Start Dynamic Features
-            initTypingEffect();
+            // Keep the hero headline stable to avoid repeated layout shifts.
 
         });
 
@@ -409,7 +409,7 @@
 
                 card.innerHTML = `
                     <div class="card-image-wrapper">
-                        <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="lazy" decoding="async">
+                        <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async">
                         ${badgeHtml}
                         <!-- Removed Photo Count Badge -->
                         <div class="card-overlay">
