@@ -2409,3 +2409,53 @@ button:disabled { cursor: not-allowed; opacity: .65; }
         transform: none !important;
     }
 }
+
+
+/* Phase 4.3: cinematic storefront masthead */
+header {
+    background: #100d1d;
+    border-bottom: 1px solid #38244d;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+    box-shadow: 0 8px 24px rgba(0,0,0,.22);
+}
+.header-inner { gap: 1rem; }
+header .logo { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.055em; }
+.header-actions { gap: .65rem; }
+header .cart-btn { border-radius: 12px; box-shadow: 0 4px 18px rgba(168,85,247,.25); }
+header .telegram-header-btn {
+    border-radius: 12px;
+    background: #15334a;
+    border: 1px solid #326184;
+    box-shadow: none;
+    animation: none;
+}
+header .telegram-header-btn:hover { background: #204967; box-shadow: none; transform: none; }
+.hero {
+    background: radial-gradient(ellipse at 15% 0%, rgba(124,58,237,.27), transparent 60%),
+                radial-gradient(ellipse at 90% 20%, rgba(219,39,119,.13), transparent 55%),
+                linear-gradient(180deg,#161022 0%,#0a0a1a 100%);
+    border-bottom: 1px solid rgba(168,85,247,.18);
+    padding: clamp(3rem,7vw,6rem) 1.25rem clamp(2rem,5vw,4rem);
+}
+.hero h1 { font-size: clamp(2.4rem,6.5vw,5.25rem); letter-spacing: -.055em; line-height: 1.08; }
+.hero p { line-height: 1.65; font-size: clamp(1rem,2vw,1.2rem); }
+.hero .stats { gap: .75rem; }
+.hero .stat {
+    min-width: 110px;
+    padding: .8rem 1.2rem;
+    border: 1px solid rgba(168,85,247,.22);
+    border-radius: 16px;
+    background: rgba(255,255,255,.035);
+}
+.tabs-container { gap: .6rem; padding-top: 1.5rem; }
+.tabs-container .tab-btn { border-radius: 10px; }
+.tabs-container .tab-btn.active { box-shadow: 0 3px 14px rgba(168,85,247,.25); }
+@media (max-width: 768px) {
+    header { padding: .75rem 1rem; }
+    .header-inner { gap: .5rem; }
+    .header-actions { gap: .4rem; flex-wrap: wrap; }
+    header .cart-btn, header .telegram-header-btn { padding: 10px 12px; }
+    .hero .stat { min-width: 0; padding: .65rem .85rem; }
+    .hero .stat-value { font-size: 1.65rem; }
+    .hero .stat-label { font-size: .7rem; }
+}
