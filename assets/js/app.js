@@ -913,6 +913,7 @@
 
                 // 2. Handle Dropdown Autocomplete
                 if (query.length === 0) {
+                    results.replaceChildren();
                     results.classList.remove('active');
                     return;
                 }
@@ -931,6 +932,7 @@
             `).join('');
                     results.classList.add('active');
                 } else {
+                    results.replaceChildren();
                     results.classList.remove('active');
                 }
             });
@@ -944,7 +946,7 @@
 
             // Show dropdown again if focused and has value
             input.addEventListener('focus', () => {
-                if (input.value.trim().length > 0) {
+                if (input.value.trim().length > 0 && results.childElementCount > 0) {
                     results.classList.add('active');
                 }
             });
