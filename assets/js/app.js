@@ -352,10 +352,18 @@
         const toast = document.getElementById('toast');
 
         // === FUNCTIONS ===
+        const productImagePlaceholder = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="#21172f"/><text x="200" y="190" text-anchor="middle" fill="#d8b4fe" font-family="sans-serif" font-size="30">FameDrop</text><text x="200" y="225" text-anchor="middle" fill="#d0c3df" font-family="sans-serif" font-size="16">Preview unavailable</text></svg>');
+        document.addEventListener('error', event => {
+            const img = event.target;
+            if (img instanceof HTMLImageElement && img.matches('.card-image, .modal-image, .cart-item-image, .search-result-img') && img.getAttribute('src') !== productImagePlaceholder) {
+                img.src = productImagePlaceholder;
+            }
+        }, true);
+
         function getImageUrl(product) {
             const baseName = product.name.replace(/ Vol\. \d+$/, '');
             return customImages[baseName] || customImages[product.name] ||
-                `https://image.pollinations.ai/prompt/portrait%20of%20${encodeURIComponent(product.name)}%20glamorous%20photoshoot?width=400&height=400&nologo=true`;
+                productImagePlaceholder;
         }
 
         function renderProducts(items) {
@@ -363,7 +371,7 @@
             items.forEach((product, i) => {
                 const card = document.createElement('div');
                 card.className = 'card fade-up';
-                card.style.transitionDelay = `${i * 50}ms`;
+                card.style.transitionDelay = `${Math.min(i, 8) * 50}ms`;
 
                 let badgeHtml = '';
                 // Sale Badge takes priority
@@ -513,7 +521,7 @@
                             <div class="cart-item-name">${escapeHtml(item.name)}</div>
                             <div class="cart-item-price">${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : escapeHtml(String(item.price))}</div>
                         </div>
-                        <button class="cart-item-remove" onclick="removeFromCart(${item.cartId})">✕</button>
+                        <button class="cart-item-remove" aria-label="Remove item from cart" onclick="removeFromCart(${item.cartId})">✕</button>
                     </div>
                 `).join('');
             }
