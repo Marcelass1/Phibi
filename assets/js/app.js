@@ -647,7 +647,11 @@
 
         function copyLink() {
             const url = window.location.href;
-            navigator.clipboard.writeText(url).then(() => {
+            if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+                showToast('Copy unavailable. Copy the address from your browser instead.');
+                return;
+            }
+            Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => {
                 showToast('🔗 Link copied to clipboard!');
             }).catch(err => {
                 console.error('Failed to copy: ', err);
