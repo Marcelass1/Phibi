@@ -367,7 +367,7 @@
         }
 
         function renderProducts(items) {
-            grid.innerHTML = '';
+            const fragment = document.createDocumentFragment();
             items.forEach((product, i) => {
                 const card = document.createElement('div');
                 card.className = 'card fade-up';
@@ -429,10 +429,13 @@
                     </div>
                 `;
                 card.onclick = () => openModal(product.id);
-                grid.appendChild(card);
-
-                setTimeout(() => card.classList.add('visible'), 50);
+                fragment.appendChild(card);
             });
+            grid.replaceChildren(fragment);
+            const cards = Array.from(grid.children);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                for (const card of cards) card.classList.add('visible');
+            }));
         }
 
         function filterProducts() {
@@ -923,12 +926,14 @@
 
             if (!input || !results) return;
 
+            let searchTimer;
             input.addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase().trim();
+                clearTimeout(searchTimer);
 
                 // 1. Filter the main grid
                 const filteredGrid = products.filter(p => p.name.toLowerCase().includes(query));
-                renderProducts(filteredGrid);
+                searchTimer = setTimeout(() => renderProducts(filteredGrid), 100);
 
                 // 2. Handle Dropdown Autocomplete
                 if (query.length === 0) {
@@ -937,7 +942,7 @@
                     return;
                 }
 
-                const matches = products.filter(p => p.name.toLowerCase().includes(query)).slice(0, 5); // Top 5
+                const matches = filteredGrid.slice(0, 5); // Top 5
 
                 if (matches.length > 0) {
                     results.innerHTML = matches.map(product => `
