@@ -370,7 +370,7 @@
             const fragment = document.createDocumentFragment();
             items.forEach((product, i) => {
                 const card = document.createElement('div');
-                card.className = 'card fade-up';
+                card.className = 'card fade-up visible';
                 card.style.transitionDelay = `${Math.min(i, 8) * 50}ms`;
 
                 let badgeHtml = '';
@@ -431,11 +431,8 @@
                 card.onclick = () => openModal(product.id);
                 fragment.appendChild(card);
             });
-            grid.replaceChildren(fragment);
-            const cards = Array.from(grid.children);
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-                for (const card of cards) card.classList.add('visible');
-            }));
+            grid.textContent = '';
+            grid.appendChild(fragment);
         }
 
         function filterProducts() {
@@ -937,7 +934,7 @@
 
                 // 2. Handle Dropdown Autocomplete
                 if (query.length === 0) {
-                    results.replaceChildren();
+                    results.textContent = '';
                     results.classList.remove('active');
                     return;
                 }
