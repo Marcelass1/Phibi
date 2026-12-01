@@ -2607,3 +2607,19 @@ body { line-height: 1.55; }
     .card-body { padding: .65rem; }
     .card-price { font-size: 1rem; }
 }
+
+
+/* Phase 4.8: storefront footer */
+.site-footer { margin-top: 3rem; background: linear-gradient(145deg,#21152e,#100d1d 65%); border-top: 1px solid #49315e; color: var(--text-secondary); padding: 3rem clamp(1rem,4vw,3rem) 1.5rem; }
+.site-footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2rem; }
+.site-footer-brand { font-family: 'Outfit',sans-serif; font-size: 1.8rem; font-weight: 800; color: #d8b4fe; letter-spacing: -.04em; margin-bottom: .5rem; }
+.site-footer h2 { font-size: 1rem; color: #f3e8ff; margin-bottom: .75rem; }
+.site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.site-footer a { color: #d0c3df; text-decoration: none; padding-block: .35rem; }
+.site-footer a:hover, .site-footer a:focus-visible { color: #e9d5ff; text-decoration: underline; }
+.site-footer-bottom { max-width: 1200px; margin: 2rem auto 0; border-top: 1px solid #49315e; padding-top: 1.25rem; font-size: .85rem; }
+@media (max-width: 600px) {
+    .site-footer-inner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+    .site-footer-intro { grid-column: 1 / -1; }
+    .site-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+}
