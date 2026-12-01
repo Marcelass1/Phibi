@@ -2320,3 +2320,12 @@
     outline-offset: 3px;
     box-shadow: 0 0 0 2px #0a0a1a;
 }
+
+/* Small-screen readability and keyboard accessibility */
+@media (max-width: 480px) {
+    header { padding-inline: 1rem; }
+    .header-inner { min-width: 0; }
+    .header-actions { flex-wrap: wrap; min-width: 0; }
+    .search-box { min-width: 0; }
+    .search-box input { font-size: 16px; }
+}
