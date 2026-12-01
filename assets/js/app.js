@@ -745,7 +745,7 @@
                 </div>
             `;
 
-            toggleCartDrawer();
+            cartDrawer.classList.remove('active');
             checkoutOverlay.classList.add('active');
 
             // Track Begin Checkout
@@ -789,9 +789,16 @@
 
         checkoutForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const submitBtn = document.getElementById('checkout-submit-btn');
+            if (submitBtn.disabled) return;
+            if (!cart.length || cart.some(item => typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0)) {
+                showToast('Please review your cart before placing an order.');
+                return;
+            }
 
             // 1. RATE LIMIT CHECK (Prevent flooding)
-            const lastOrder = localStorage.getItem('lastOrderTime');
+            let lastOrder = null;
+            try { lastOrder = localStorage.getItem('lastOrderTime'); } catch (error) { console.warn('Order timestamp unavailable', error); }
             if (lastOrder && Date.now() - parseInt(lastOrder) < 60000) {
                 showToast('❌ Please wait 1 minute before sending another order.');
                 return;
@@ -817,7 +824,6 @@
                 return;
             }
 
-            const submitBtn = document.getElementById('checkout-submit-btn');
             submitBtn.disabled = true;
             submitBtn.textContent = 'Processing...';
 
@@ -836,7 +842,7 @@
             };
 
             // Set Rate Limit Timestamp
-            localStorage.setItem('lastOrderTime', Date.now().toString());
+            try { localStorage.setItem('lastOrderTime', Date.now().toString()); } catch (error) { console.warn('Order timestamp unavailable', error); }
 
             const result = await sendOrder(orderData);
 
@@ -869,7 +875,7 @@
             } else {
                 showToast(`❌ ${result.error || 'Error placing order'} `);
                 // Also alert for visibility if toast is too short
-                alert(`Error: ${result.error} \n\nMake sure your Telegram Bot Tokens are set in Cloudflare!`);
+                alert('Unable to confirm your order. Please contact support before retrying.');
             }
         });
 
