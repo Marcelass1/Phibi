@@ -2624,3 +2624,16 @@ body { line-height: 1.55; }
     .site-footer-intro { grid-column: 1 / -1; }
     .site-footer a { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* Performance: stable hero and inexpensive scrolling */
+.bg-gradient { animation: none; }
+.hero .cursor { display: none; }
+header { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.card { transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease; }
+.card-image { transition: transform .25s ease; }
+@media (hover: none), (pointer: coarse) {
+    .card:hover, .card:hover .card-image { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .card, .card-image { transition: none; }
+}
