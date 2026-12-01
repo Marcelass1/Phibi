@@ -1142,38 +1142,6 @@
                 }
             }
 
-            // === SEO: GENERATE JSON-LD SCHEMA ===
-            const schemaData = {
-                "@context": "https://schema.org/",
-                "@type": "ItemList",
-                "itemListElement": products.map((p, index) => ({
-                    "@type": "ListItem",
-                    "position": index + 1,
-                    "item": {
-                        "@type": "Product",
-                        "name": p.name,
-                        "image": getImageUrl(p),
-                        "description": `${p.tag} - Exclusive ${p.category} collection.`,
-                        "offers": {
-                            "@type": "Offer",
-                            "priceCurrency": "USD",
-                            "price": typeof p.price === 'number' ? p.price.toFixed(2) : "0.00",
-                            "availability": typeof p.price === 'number' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
-                        },
-                        "aggregateRating": {
-                            "@type": "AggregateRating",
-                            "ratingValue": (p.popularity / 20).toFixed(1), // Convert 100 scale to 5 stars
-                            "reviewCount": p.count
-                        }
-                    }
-                }))
-            };
-
-            const script = document.createElement('script');
-            script.type = "application/ld+json";
-            script.text = JSON.stringify(schemaData);
-            document.head.appendChild(script);
-
             // === HASH ROUTING (DIRECT LINKS) ===
             // Allow opening a product via URL parameter: ?product=123
             const urlParams = new URLSearchParams(window.location.search);
