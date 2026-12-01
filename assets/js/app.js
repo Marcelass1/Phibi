@@ -401,7 +401,7 @@
 
                 card.innerHTML = `
                     <div class="card-image-wrapper">
-                        <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="lazy">
+                        <img src="${getImageUrl(product)}" alt="${product.name}" class="card-image" loading="lazy" decoding="async">
                         ${badgeHtml}
                         <!-- Removed Photo Count Badge -->
                         <div class="card-overlay">
@@ -503,7 +503,7 @@
             } else {
                 cartItemsEl.innerHTML = cart.map(item => `
                     <div class="cart-item">
-                        <img src="${getImageUrl(item)}" alt="${escapeHtml(item.name)}" class="cart-item-image">
+                        <img src="${getImageUrl(item)}" alt="${escapeHtml(item.name)}" class="cart-item-image" loading="lazy" decoding="async">
                         <div class="cart-item-info">
                             <div class="cart-item-name">${escapeHtml(item.name)}</div>
                             <div class="cart-item-price">${typeof item.price === 'number' ? '$' + item.price.toFixed(2) : escapeHtml(String(item.price))}</div>
@@ -892,7 +892,7 @@
                 if (matches.length > 0) {
                     results.innerHTML = matches.map(product => `
                 <div class="search-result-item" onclick="openModal(${product.id})">
-                    <img src="${getImageUrl(product)}" class="search-result-img" alt="${product.name}">
+                    <img src="${getImageUrl(product)}" class="search-result-img" alt="${product.name}" loading="lazy" decoding="async">
                         <div class="search-result-info">
                             <span class="search-result-name">${product.name}</span>
                             <span class="search-result-price">${typeof product.price === 'number' ? '$' + product.price.toFixed(2) : product.price}</span>
