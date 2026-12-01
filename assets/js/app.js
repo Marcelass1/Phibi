@@ -1026,11 +1026,17 @@
             if (!window.db) return;
 
             clearTimeout(saveTimeout);
+            const userId = currentUser.uid;
+            const cartSnapshot = cart.slice();
             saveTimeout = setTimeout(() => {
-                window.db.collection('users').doc(currentUser.uid).set({
-                    cart: cart,
+                if (currentUser?.uid !== userId) return;
+                window.db.collection('users').doc(userId).set({
+                    cart: cartSnapshot,
                     lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-                }, { merge: true });
+                }, { merge: true }).catch(error => {
+                    console.error('Cart save failed', error);
+                    showToast('Cart could not be synced. Please check your connection.');
+                });
             }, 1000); // Debounce
         }
 
@@ -1046,13 +1052,14 @@
                     let itemsToMerge = [];
                     if (guestCartStr) {
                         try {
-                            itemsToMerge = JSON.parse(guestCartStr);
+                            const parsedCart = JSON.parse(guestCartStr);
+                            itemsToMerge = Array.isArray(parsedCart) ? parsedCart : [];
                         } catch (e) { console.error("Bad guest cart", e); }
                     }
 
                     if (doc.exists) {
                         const data = doc.data();
-                        let cloudCart = data.cart || [];
+                        let cloudCart = Array.isArray(data.cart) ? data.cart : [];
 
                         // MERGE LOGIC: If we have guest items, add them to cloud
                         if (itemsToMerge.length > 0) {
