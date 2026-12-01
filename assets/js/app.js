@@ -454,13 +454,18 @@
             const finalPrice = getSalePrice(product.price);
 
             // Store the specific price at time of add (so it persists even if sale ends while in cart, conceptually)
-            cart.push({ ...product, price: finalPrice, originalPrice: product.price, cartId: Date.now() });
+            if (typeof finalPrice !== 'number' || !Number.isFinite(finalPrice) || finalPrice < 0) {
+                showToast('This product is currently unavailable.');
+                return;
+            }
+            let cartId = Date.now();
+            while (cart.some(item => item.cartId === cartId)) cartId++;
+            cart.push({ ...product, price: finalPrice, originalPrice: product.price, cartId });
             updateCart();
 
             // Track Add to Cart
             if (typeof gtag === 'function') {
                 gtag('event', 'add_to_cart', {
-                    currency: 'USD',
                     currency: 'USD',
                     value: getSalePrice(product.price),
                     celebrity_name: product.name, // Visible in Real-time
