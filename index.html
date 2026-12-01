@@ -369,8 +369,8 @@
 
     <!-- MODAL -->
     <div class="modal-overlay" id="modal-overlay">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal" role="dialog" aria-labelledby="modal-title">
+            <button class="modal-close" aria-label="Close product details" onclick="closeModal()">✕</button>
             <img class="modal-image" id="modal-image" src="" alt="">
             <div class="modal-body">
                 <h2 class="modal-title" id="modal-title"></h2>
@@ -523,7 +523,7 @@
     <!-- SUCCESS MODAL -->
     <div class="modal-overlay" id="success-overlay">
         <div class="modal" style="text-align: center;">
-            <button class="modal-close" onclick="closeSuccessModal()">✕</button>
+            <button class="modal-close" aria-label="Close confirmation" onclick="closeSuccessModal()">✕</button>
             <div style="font-size: 50px; margin-bottom: 20px;">🎉</div>
             <h2 class="modal-title">Thank You!</h2>
             <p class="modal-desc" style="font-size: 1.1em; line-height: 1.6;">
