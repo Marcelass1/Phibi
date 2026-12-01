@@ -992,9 +992,9 @@
             if (!window.auth) return;
             window.auth.signOut().then(() => {
                 showToast("✅ Logged out successfully");
-                // Clear cart locally to avoid confusion
-                cart = [];
-                updateCart(false); // false = don't save to firestore
+            }).catch(error => {
+                console.error('Logout failed', error);
+                showToast('Could not sign out. Please try again.');
             });
         }
 
@@ -1004,6 +1004,12 @@
             if (window.auth) {
                 clearInterval(checkAuthInterval);
                 window.auth.onAuthStateChanged((user) => {
+                    const previousUid = currentUser?.uid;
+                    if (cartUnsubscribe) { cartUnsubscribe(); cartUnsubscribe = null; }
+                    if (previousUid !== user?.uid) {
+                        clearTimeout(saveTimeout);
+                        if (previousUid) { cart = []; updateCart(false); }
+                    }
                     currentUser = user;
                     const loginBtn = document.getElementById('login-btn');
                     const profileDiv = document.getElementById('user-profile');
@@ -1021,7 +1027,13 @@
                         // User is signed out.
                         loginBtn.style.display = 'block';
                         profileDiv.style.display = 'none';
-                        if (cartUnsubscribe) cartUnsubscribe();
+                        if (previousUid) {
+                            try {
+                                const guest = JSON.parse(localStorage.getItem('guestCart') || '[]');
+                                cart = Array.isArray(guest) ? guest : [];
+                            } catch (error) { console.warn('Guest cart unavailable', error); }
+                            updateCart(false);
+                        }
                     }
                 });
             }
@@ -1032,7 +1044,8 @@
         function saveCartToFirestore() {
             if (!currentUser) {
                 // Not logged in? Save to Local Storage!
-                localStorage.setItem('guestCart', JSON.stringify(cart));
+                try { localStorage.setItem('guestCart', JSON.stringify(cart)); }
+                catch (error) { console.error('Guest cart save failed', error); showToast('Cart could not be saved on this device.'); }
                 return;
             }
 
@@ -1061,7 +1074,9 @@
             let migrating = false;
             cartUnsubscribe = ref.onSnapshot(async doc => {
                 if (currentUser?.uid !== uid || migrating) return;
-                const raw = localStorage.getItem('guestCart');
+                let raw = null;
+                try { raw = localStorage.getItem('guestCart'); }
+                catch (error) { console.warn('Guest cart storage unavailable', error); }
                 let guest = [];
                 try {
                     const parsed = JSON.parse(raw || '[]');
@@ -1102,7 +1117,9 @@
 
         // Initialize: Load Guest Cart if not logged in
         window.addEventListener('load', () => {
-            const guestCartStr = localStorage.getItem('guestCart');
+            let guestCartStr = null;
+            try { guestCartStr = localStorage.getItem('guestCart'); }
+            catch (error) { console.warn('Guest cart storage unavailable', error); }
             if (guestCartStr && !currentUser) {
                 try {
                     const savedCart = JSON.parse(guestCartStr);
