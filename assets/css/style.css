@@ -2291,3 +2291,25 @@
             animation: pulseScarcity 2s infinite;
         }
     
+
+/* Phase 2: reduce decorative rendering cost on mobile. */
+@media (max-width: 768px) {
+    .bg-gradient, .search-box input, .telegram-header-btn,
+    .telegram-float, .badge-sale, .modal, .bundle-banner,
+    .bundle-banner::before, .bundle-icon, .cart-bundle-savings,
+    .pulse-dot-red {
+        animation: none;
+    }
+    header, .search-results-dropdown, .preview-btn,
+    .modal-overlay, .checkout-overlay, .review-card, .fomo-ticker {
+        backdrop-filter: blur(4px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bg-gradient, .search-box input, .telegram-header-btn,
+    .telegram-float, .badge-sale, .modal, .bundle-banner,
+    .bundle-banner::before, .bundle-icon, .cart-bundle-savings,
+    .pulse-dot-red, .cursor, .skeleton {
+        animation: none;
+    }
+}
