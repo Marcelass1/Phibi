@@ -1043,55 +1043,48 @@
         // Load Cart from Firestore (with Merge)
         function loadCartFromFirestore() {
             if (!currentUser || !window.db) return;
-
-            // Listen for realtime updates
-            cartUnsubscribe = window.db.collection('users').doc(currentUser.uid)
-                .onSnapshot((doc) => {
-                    // Check for Guest Cart to Merge
-                    const guestCartStr = localStorage.getItem('guestCart');
-                    let itemsToMerge = [];
-                    if (guestCartStr) {
-                        try {
-                            const parsedCart = JSON.parse(guestCartStr);
-                            itemsToMerge = Array.isArray(parsedCart) ? parsedCart : [];
-                        } catch (e) { console.error("Bad guest cart", e); }
-                    }
-
-                    if (doc.exists) {
-                        const data = doc.data();
-                        let cloudCart = Array.isArray(data.cart) ? data.cart : [];
-
-                        // MERGE LOGIC: If we have guest items, add them to cloud
-                        if (itemsToMerge.length > 0) {
-                            console.log("Merging guest items...", itemsToMerge);
-                            // Combine arrays
-                            const combinedCart = [...cloudCart, ...itemsToMerge];
-
-                            // Save immediately to Cloud (Update the Source of Truth)
-                            window.db.collection('users').doc(currentUser.uid).set({
-                                cart: combinedCart,
-                                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-                            }, { merge: true });
-
-                            // Clear guest cart so we don't merge again
-                            localStorage.removeItem('guestCart');
-                            // The snapshot will fire again instantly with the new data, so we wait.
-                            return;
+            const uid = currentUser.uid;
+            const ref = window.db.collection('users').doc(uid);
+            let migrating = false;
+            cartUnsubscribe = ref.onSnapshot(async doc => {
+                if (currentUser?.uid !== uid || migrating) return;
+                const raw = localStorage.getItem('guestCart');
+                let guest = [];
+                try {
+                    const parsed = JSON.parse(raw || '[]');
+                    if (Array.isArray(parsed)) guest = parsed;
+                } catch (error) { console.error('Invalid guest cart', error); }
+                if (guest.length) {
+                    migrating = true;
+                    try {
+                        const merged = await window.db.runTransaction(async transaction => {
+                            const snapshot = await transaction.get(ref);
+                            const stored = snapshot.exists ? snapshot.data().cart : [];
+                            const combined = Array.isArray(stored) ? stored.slice() : [];
+                            for (const item of guest) {
+                                if (item && !combined.some(existing => existing && existing.cartId === item.cartId && existing.id === item.id)) combined.push(item);
+                            }
+                            transaction.set(ref, { cart: combined, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+                            return combined;
+                        });
+                        if (currentUser?.uid === uid) {
+                            if (localStorage.getItem('guestCart') === raw) localStorage.removeItem('guestCart');
+                            cart = merged;
+                            updateCart(false);
                         }
-
-                        if (JSON.stringify(cart) !== JSON.stringify(cloudCart)) {
-                            cart = cloudCart;
-                            updateCart(false); // Update UI
-                        }
-                    } else {
-                        // New User (No Doc Yet)
-                        if (itemsToMerge.length > 0) {
-                            cart = itemsToMerge;
-                            saveCartToFirestore(); // Create Doc
-                            localStorage.removeItem('guestCart');
-                        }
-                    }
-                });
+                    } catch (error) {
+                        console.error('Guest cart migration failed', error);
+                        if (currentUser?.uid === uid) showToast('Cart transfer failed. Your guest cart is retained. Reconnect and reload to retry.');
+                    } finally { migrating = false; }
+                    return;
+                }
+                const stored = doc.exists ? doc.data().cart : [];
+                const cloudCart = Array.isArray(stored) ? stored : [];
+                if (JSON.stringify(cart) !== JSON.stringify(cloudCart)) {
+                    cart = cloudCart;
+                    updateCart(false);
+                }
+            }, error => console.error('Cart synchronization failed', error));
         }
 
         // Initialize: Load Guest Cart if not logged in
